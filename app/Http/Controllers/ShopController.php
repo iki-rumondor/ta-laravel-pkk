@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\StoreShopRequest;
+use App\Http\Requests\UpdateProductRequest;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\Shop;
@@ -156,5 +157,59 @@ class ShopController extends Controller
         ]);
 
         return redirect()->route('kader.products.index')->with('success', 'Produk UP2K berhasil ditambahkan.');
+    }
+
+    public function productEdit(Product $product): Response|RedirectResponse
+    {
+        /** @var User $user */
+        $user = Auth::user();
+        $shop = $user->getOrCreateShop();
+
+        if ($product->shop_id !== $shop->id) {
+            abort(403, 'Anda tidak memiliki hak untuk mengedit produk ini.');
+        }
+
+        return Inertia::render('Seller/Products/Form', [
+            'product' => $product,
+            'categories' => Category::all(),
+        ]);
+    }
+
+    public function updateProduct(UpdateProductRequest $request, Product $product, FileStorageService $storage): RedirectResponse
+    {
+        /** @var User $user */
+        $user = Auth::user();
+        $shop = $user->getOrCreateShop();
+
+        if ($product->shop_id !== $shop->id) {
+            abort(403, 'Anda tidak memiliki hak untuk memperbarui produk ini.');
+        }
+
+        $validated = $request->validated();
+
+        if ($request->hasFile('image')) {
+            $validated['image'] = $storage->upload($request->file('image'), 'products');
+        } else {
+            unset($validated['image']);
+        }
+
+        $product->update($validated);
+
+        return redirect()->route('kader.products.index')->with('success', 'Produk UP2K berhasil diperbarui.');
+    }
+
+    public function destroyProduct(Product $product): RedirectResponse
+    {
+        /** @var User $user */
+        $user = Auth::user();
+        $shop = $user->getOrCreateShop();
+
+        if ($product->shop_id !== $shop->id) {
+            abort(403, 'Anda tidak memiliki hak untuk menghapus produk ini.');
+        }
+
+        $product->delete();
+
+        return redirect()->route('kader.products.index')->with('success', 'Produk UP2K berhasil dihapus.');
     }
 }

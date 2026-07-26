@@ -40,10 +40,13 @@ export default function Show({ product, similarProducts = [] }) {
               {/* Image View */}
               <div className="aspect-square bg-slate-100 rounded-xl overflow-hidden border border-[#d9d9d9]">
                 <img
-                  src={`/storage/${product.image}`}
+                  src={product.image ? (product.image.startsWith('/storage/') || product.image.startsWith('http') ? product.image : `/storage/${product.image}`) : "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 24 24' fill='%23f1f5f9' stroke='%2394a3b8' stroke-width='1.5'><rect width='18' height='18' x='3' y='3' rx='2'/><circle cx='9' cy='9' r='2'/><path d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/></svg>"}
                   alt={product.name}
                   className="w-full h-full object-cover"
-                  onError={(e) => { e.target.onerror = null; e.target.src = 'https://picsum.photos/600/600'; }}
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 24 24' fill='%23f1f5f9' stroke='%2394a3b8' stroke-width='1.5'><rect width='18' height='18' x='3' y='3' rx='2'/><circle cx='9' cy='9' r='2'/><path d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/></svg>";
+                  }}
                 />
               </div>
 
@@ -130,7 +133,7 @@ export default function Show({ product, similarProducts = [] }) {
                           src={`/storage/${simProduct.image}`}
                           alt={simProduct.name}
                           className="w-full h-full object-cover group-hover:scale-105 transition-all"
-                          onError={(e) => { e.target.onerror = null; e.target.src = 'https://picsum.photos/120/120'; }}
+                          onError={(e) => { e.target.onerror = null; e.target.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 24 24' fill='%23f1f5f9' stroke='%2394a3b8' stroke-width='1.5'><rect width='18' height='18' x='3' y='3' rx='2'/><circle cx='9' cy='9' r='2'/><path d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/></svg>"; }}
                         />
                       </div>
                       <div className="min-w-0">

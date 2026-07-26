@@ -129,12 +129,12 @@ export default function Catalog({ products, categories, filters }) {
                 {/* Image */}
                 <div className="aspect-square bg-slate-50 relative overflow-hidden">
                   <img
-                    src={`/storage/${product.image}`}
+                    src={product.image ? (product.image.startsWith('/storage/') || product.image.startsWith('http') ? product.image : `/storage/${product.image}`) : "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 24 24' fill='%23f1f5f9' stroke='%2394a3b8' stroke-width='1.5'><rect width='18' height='18' x='3' y='3' rx='2'/><circle cx='9' cy='9' r='2'/><path d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/></svg>"}
                     alt={product.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-all duration-300"
                     onError={(e) => {
                       e.target.onerror = null;
-                      e.target.src = `https://picsum.photos/seed/${product.id}/400/400`;
+                      e.target.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 24 24' fill='%23f1f5f9' stroke='%2394a3b8' stroke-width='1.5'><rect width='18' height='18' x='3' y='3' rx='2'/><circle cx='9' cy='9' r='2'/><path d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/></svg>";
                     }}
                   />
 

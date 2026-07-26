@@ -56,10 +56,13 @@ export default function Dashboard({ shop, metrics }) {
             {/* Interactive Shop Image with Camera Upload Overlay */}
             <div className="relative group shrink-0">
               <img
-                src={shop.shop_image ? `/storage/${shop.shop_image}` : 'https://picsum.photos/200/200'}
+                src={shop.shop_image ? (shop.shop_image.startsWith('/storage/') || shop.shop_image.startsWith('http') ? shop.shop_image : `/storage/${shop.shop_image}`) : "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 24 24' fill='%23f1f5f9' stroke='%2394a3b8' stroke-width='1.5'><rect width='18' height='18' x='3' y='3' rx='2'/><circle cx='9' cy='9' r='2'/><path d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/></svg>"}
                 alt={shop.name}
                 className="w-16 h-16 rounded-xl object-cover border border-[#d9d9d9] shadow-xs"
-                onError={(e) => { e.target.onerror = null; e.target.src = 'https://picsum.photos/200/200'; }}
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 24 24' fill='%23f1f5f9' stroke='%2394a3b8' stroke-width='1.5'><rect width='18' height='18' x='3' y='3' rx='2'/><circle cx='9' cy='9' r='2'/><path d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/></svg>";
+                }}
               />
               <label
                 htmlFor="shop-image-upload"

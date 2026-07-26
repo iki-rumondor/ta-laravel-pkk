@@ -133,6 +133,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/products', [ShopController::class, 'productsIndex'])->name('products.index');
         Route::get('/products/create', [ShopController::class, 'productCreate'])->name('products.create');
         Route::post('/products', [ShopController::class, 'storeProduct'])->name('products.store');
+        Route::get('/products/{product:uuid}/edit', [ShopController::class, 'productEdit'])->name('products.edit');
+        Route::post('/products/{product:uuid}', [ShopController::class, 'updateProduct'])->name('products.update');
+        Route::delete('/products/{product:uuid}', [ShopController::class, 'destroyProduct'])->name('products.destroy');
 
         // Orderan Masuk Toko Kader & Processing Actions
         Route::get('/orders', [ShopController::class, 'ordersIndex'])->name('orders.index');
