@@ -18,6 +18,18 @@ use Illuminate\Support\Facades\Route;
 // Public landing page for guests & visitors (Marketplace & Blog Kegiatan PKK)
 Route::get('/', [MarketplaceController::class, 'landing'])->name('home');
 Route::get('/kegiatan/{pkkActivity:uuid}', [PkkActivityController::class, 'publicShow'])->name('public.activities.show');
+
+// Dynamic Storage Server (Fallback untuk Shared Hosting tanpa Symlink / tanpa folder public)
+Route::get('/storage/{path}', function (string $path) {
+    $cleanPath = ltrim($path, '/');
+    $filePath = storage_path('app/public/' . $cleanPath);
+    if (!file_exists($filePath) || !is_file($filePath)) {
+        abort(404);
+    }
+    return response()->file($filePath, [
+        'Cache-Control' => 'public, max-age=31536000',
+    ]);
+})->where('path', '.*')->name('storage.serve');
 // Custom Hosting Expired Notice Page (Static Notice)
 Route::get('/perpanjang-hosting', function () {
     $dateStr = env('HOSTING_EXPIRATION_DATE', '2026-08-31');
