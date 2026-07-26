@@ -130,8 +130,14 @@ function ProductCard({ product, index, user }) {
 
 /* ─── Activity Card Component ─── */
 function ActivityCard({ activity, user }) {
-  const isKaderOrAdmin = user && (user.role === 'kader' || user.role === 'admin' || user.is_kader || user.is_admin);
-  const targetRoute = user ? (isKaderOrAdmin ? route((user.is_admin || user.role === 'admin') ? 'admin.activities.show' : 'kader.activities.show', activity.uuid) : '#') : route('login');
+  const isKader = user && (user.role === 'kader' || user.is_kader);
+  const isAdmin = user && (user.role === 'admin' || user.is_admin);
+
+  const targetRoute = isAdmin
+    ? route('admin.activities.show', activity.uuid)
+    : isKader
+    ? route('kader.activities.show', activity.uuid)
+    : route('public.activities.show', activity.uuid);
 
   const formatDate = (dateStr) => {
     if (!dateStr) return '-';
@@ -433,7 +439,7 @@ export default function Index({ products, categories, activities = [], filters }
         ═══════════════════════════════════════ */}
         <section id="pkk-activities" className="w-full bg-white border-b border-[#d9d9d9] py-14 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
-            
+
             {/* Section Header */}
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-4 border-b border-[#d9d9d9] gap-4">
               <div>
@@ -443,13 +449,6 @@ export default function Index({ products, categories, activities = [], filters }
                 </p>
               </div>
 
-              {!user && (
-                <Link href={route('login')}>
-                  <button className="px-4 py-2 bg-slate-100 hover:bg-primary hover:text-white text-[#313131] text-xs font-semibold rounded-xl border border-[#d9d9d9] transition-all shrink-0 min-h-[38px]">
-                    Masuk untuk Presensi Kader &rarr;
-                  </button>
-                </Link>
-              )}
             </div>
 
             {/* Activities List / Grid */}
@@ -475,7 +474,7 @@ export default function Index({ products, categories, activities = [], filters }
         ═══════════════════════════════════════ */}
         <section className="w-full sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-[#d9d9d9] px-4 sm:px-6 lg:px-8 py-3.5 shadow-xs">
           <div className="max-w-7xl mx-auto flex flex-col gap-3">
-            
+
             {/* Search Input Bar */}
             <form onSubmit={handleSearchSubmit} className="flex gap-2.5 items-stretch">
               <div className="relative flex-1">
@@ -592,7 +591,7 @@ export default function Index({ products, categories, activities = [], filters }
         <footer className="w-full bg-[#313131] text-white border-t border-slate-800 mt-auto">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-              
+
               <div className="md:col-span-2">
                 <div className="flex items-center gap-2.5 mb-3">
                   <div className="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center font-bold text-xs">

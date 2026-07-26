@@ -39,11 +39,10 @@ export function AppLayout({ children, title, hideNavbar = false, fullWidth = fal
       ];
     }
 
-    // Default / Warga User Navigation Items (Panduan paling kiri, Katalog, Warta Kegiatan, Belanja Saya)
+    // Default / Warga User Navigation Items (Panduan paling kiri, Katalog UP2K, Belanja Saya)
     return [
       { label: 'Panduan Warga', routeName: 'warga.guide', pathPrefix: '/warga/guide', icon: BookOpen },
       { label: 'Katalog UP2K', routeName: 'warga.marketplace.index', pathPrefix: '/warga/marketplace', icon: Store, isHome: true },
-      { label: 'Warta Kegiatan', routeName: 'public.activities.index', pathPrefix: '/kegiatan', icon: Calendar },
       ...(user ? [
         { label: 'Belanja Saya', routeName: 'warga.orders.index', pathPrefix: '/warga/orders', icon: ClipboardList },
       ] : []),

@@ -35,8 +35,8 @@ export default function PublicShow({ activity }) {
       <div className="w-full flex flex-col gap-6 max-w-4xl mx-auto py-2">
         
         {/* Back Link */}
-        <Link href={route('public.activities.index')} className="text-xs text-primary hover:underline flex items-center gap-1 font-semibold w-fit">
-          <ArrowLeft className="w-4 h-4" /> Kembali ke Warta Kegiatan PKK
+        <Link href={route('home')} className="text-xs text-primary hover:underline flex items-center gap-1 font-semibold w-fit">
+          <ArrowLeft className="w-4 h-4" /> Kembali ke Beranda
         </Link>
 
         {/* Main Article Container */}
