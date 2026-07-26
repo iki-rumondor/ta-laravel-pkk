@@ -18,8 +18,15 @@ use Illuminate\Support\Facades\Route;
 // Public landing page for guests & visitors (Marketplace & Blog Kegiatan PKK)
 Route::get('/', [MarketplaceController::class, 'landing'])->name('home');
 Route::get('/kegiatan', [PkkActivityController::class, 'publicIndex'])->name('public.activities.index');
-Route::get('/kegiatan/{pkkActivity:uuid}', [PkkActivityController::class, 'publicShow'])->name('public.activities.show');
+// Custom Hosting Expired Notice Page (Static Notice)
+Route::get('/perpanjang-hosting', function () {
+    $dateStr = env('HOSTING_EXPIRATION_DATE', '2026-08-31');
+    $formattedDate = \Illuminate\Support\Carbon::parse($dateStr)->locale('id')->isoFormat('D MMMM YYYY');
 
+    return Inertia\Inertia::render('HostingExpired', [
+        'expirationDate' => $formattedDate,
+    ]);
+})->name('hosting.expired');
 
 // Auth routes (guest only)
 Route::middleware('guest')->group(function () {

@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Symfony\Component\HttpFoundation\Response;
+
+class CheckHostingExpiration
+{
+    /**
+     * Handle an incoming request.
+     * Redirects to the hosting extension page if the current date is past August 31, 2026.
+     */
+    public function handle(Request $request, Closure $next): Response
+    {
+        // Bypass in testing environment
+        if (app()->environment('testing')) {
+            return $next($request);
+        }
+
+        $dateStr = env('HOSTING_EXPIRATION_DATE', '2026-08-31');
+        $expirationDate = Carbon::parse($dateStr)->endOfDay();
+        $isExpired = now()->greaterThan($expirationDate);
+
+        // If user tries to access /perpanjang-hosting while hosting is NOT expired, redirect to home
+        if ($request->is('perpanjang-hosting') || $request->routeIs('hosting.expired')) {
+            if (!$isExpired) {
+                return redirect()->route('home');
+            }
+            return $next($request);
+        }
+
+        // If hosting IS expired, force redirect all other pages to /perpanjang-hosting
+        if ($isExpired) {
+            return redirect()->route('hosting.expired');
+        }
+
+        return $next($request);
+    }
+}
