@@ -11,6 +11,7 @@ export function AdminLayout({ children, title }) {
   const navItems = [
     { label: 'Panduan Sistem', href: route('admin.guide'), icon: BookOpen, pathMatch: '/admin/guide' },
     { label: 'Overview & Metrics', href: route('admin.dashboard'), icon: LayoutDashboard, pathMatch: '/admin/dashboard' },
+    { label: 'Laporan & Rekap PDF', href: route('admin.reports.index'), icon: FileText, pathMatch: '/admin/reports' },
     { label: 'Manajemen Rekber Transaksi', href: route('admin.transactions.index'), icon: DollarSign, pathMatch: '/admin/transactions' },
     { label: 'Manajemen Kategori Produk', href: route('admin.categories.index'), icon: Tag, pathMatch: '/admin/categories' },
     { label: 'Manajemen Kader PKK', href: route('admin.kaders.index'), icon: Users, pathMatch: '/admin/kaders' },

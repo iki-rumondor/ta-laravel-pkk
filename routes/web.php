@@ -79,6 +79,13 @@ Route::middleware('auth')->group(function () {
         Route::post('/activities', [AdminDashboardController::class, 'activityStore'])->name('activities.store');
         Route::get('/activities/{pkkActivity:uuid}', [AdminDashboardController::class, 'activityShow'])->name('activities.show');
         Route::post('/activity-attendances/{attendance}/approve', [AdminDashboardController::class, 'approveAttendance'])->name('activities.approve-attendance');
+
+        // Admin PDF Report Generation
+        Route::get('/reports', [\App\Http\Controllers\AdminReportController::class, 'index'])->name('reports.index');
+        Route::get('/reports/activity-attendance/pdf', [\App\Http\Controllers\AdminReportController::class, 'activityAttendancePdf'])->name('reports.activity-attendance.pdf');
+        Route::get('/reports/sales-summary/pdf', [\App\Http\Controllers\AdminReportController::class, 'salesSummaryPdf'])->name('reports.sales-summary.pdf');
+        Route::get('/reports/kaders/pdf', [\App\Http\Controllers\AdminReportController::class, 'kadersPdf'])->name('reports.kaders.pdf');
+        Route::get('/reports/products/pdf', [\App\Http\Controllers\AdminReportController::class, 'productsPdf'])->name('reports.products.pdf');
     });
 
 

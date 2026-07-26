@@ -64,24 +64,20 @@ export default function Index({ categories }) {
 
   return (
     <AdminLayout title="Manajemen Kategori Produk">
-      <div className="flex flex-col gap-6 max-w-7xl mx-auto w-full">
+      <div className="flex flex-col gap-5 max-w-6xl mx-auto">
         
-        {/* Header Title Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#d9d9d9]">
+        {/* Header Title */}
+        <div className="flex items-center justify-between pb-3 border-b border-[#d9d9d9]">
           <div>
-            <h1 className="text-xl font-bold text-[#313131] flex items-center gap-2">
-              <Tag className="w-5 h-5 text-primary" /> Manajemen Kategori Produk UP2K
-            </h1>
-            <p className="text-xs text-slate-500 mt-1">
-              Atur taksonomi dan pengelompokan olahan produk UP2K-PKK Desa.
-            </p>
+            <h1 className="text-base font-bold text-[#313131]">Manajemen Kategori Produk UP2K</h1>
+            <p className="text-xs text-slate-500">Atur taksonomi dan pengelompokan olahan produk UP2K-PKK Desa</p>
           </div>
 
           <Button
             onClick={handleOpenCreateModal}
-            className="py-2.5 px-4 text-xs font-bold bg-primary hover:bg-primary-hover text-white rounded-xl shadow-xs flex items-center gap-1.5 self-start sm:self-auto"
+            className="text-xs"
           >
-            <Plus className="w-4 h-4" /> Tambah Kategori Baru
+            <Plus className="w-4 h-4 mr-1" /> Tambah Kategori Baru
           </Button>
         </div>
 
