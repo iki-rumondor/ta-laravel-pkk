@@ -322,8 +322,12 @@ class AdminDashboardController extends Controller
         ]);
     }
 
-    public function approveAttendance(PkkActivityAttendance $attendance): RedirectResponse
+    public function approveAttendance(Request $request, string $key): RedirectResponse
     {
+        $attendance = PkkActivityAttendance::where('uuid', $key)
+            ->orWhere('id', $key)
+            ->firstOrFail();
+
         $attendance->update(['is_accept' => true]);
         return back()->with('success', 'Presensi kader berhasil disetujui oleh Admin Desa.');
     }
