@@ -32,8 +32,10 @@ export default function Show({ activity, kaderAttendanceList = [], totalKadersCo
   const handleConfirmApprove = () => {
     if (!selectedAttendance || !isAgreed) return;
 
+    const routeKey = selectedAttendance.uuid || selectedAttendance.id;
+
     router.post(
-      route('admin.activities.approve-attendance', selectedAttendance.id),
+      route('admin.activities.approve-attendance', routeKey),
       {},
       {
         onSuccess: () => {

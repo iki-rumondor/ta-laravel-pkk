@@ -305,6 +305,7 @@ class AdminDashboardController extends Controller
                 'has_attended' => !is_null($att),
                 'attendance' => $att ? [
                     'id' => $att->id,
+                    'uuid' => $att->uuid,
                     'attendance_image' => $att->attendance_image,
                     'is_accept' => $att->is_accept,
                     'notes' => $att->notes,

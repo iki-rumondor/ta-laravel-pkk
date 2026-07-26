@@ -70,8 +70,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/activities', [AdminDashboardController::class, 'activitiesIndex'])->name('activities.index');
         Route::get('/activities/create', [AdminDashboardController::class, 'activityCreate'])->name('activities.create');
         Route::post('/activities', [AdminDashboardController::class, 'activityStore'])->name('activities.store');
-        Route::get('/activities/{pkkActivity}', [AdminDashboardController::class, 'activityShow'])->name('activities.show');
-        Route::post('/activity-attendances/{attendance}/approve', [AdminDashboardController::class, 'approveAttendance'])->name('activities.approve-attendance');
+        Route::get('/activities/{pkkActivity:uuid}', [AdminDashboardController::class, 'activityShow'])->name('activities.show');
+        Route::post('/activity-attendances/{attendance:uuid}/approve', [AdminDashboardController::class, 'approveAttendance'])->name('activities.approve-attendance');
     });
 
 
