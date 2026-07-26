@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  /* Gusto Design System — AGENTS.md spec */
+  --color-primary: #0000ee;
+  --color-primary-hover: #0000cc;
+  --color-primary-light: #ebebff;
+  --color-on-primary: #ffffff;
+  --color-border: #d9d9d9;
+  --color-text-main: #313131;
+  --color-text-muted: #64748b;
+  --color-surface: #f8fafc;
+
+  --font-display: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: monospace;
+
+  --spacing-base: 8px;
+}
+
+/* Accessibility Focus Outline & Gusto Utility Rules */
+*:focus-visible {
+  outline: 2px solid #0000ee;
+  outline-offset: 2px;
+}
+
+/* Min-h-100dvh for mobile viewport stability */
+.min-h-dvh {
+  min-height: 100dvh;
+}
+
+/* === ANIMATION KEYFRAMES === */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+/* === ANIMATION UTILITY CLASSES === */
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+.animate-fade-in-left {
+  animation: fadeInLeft 0.4s ease-out both;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* Staggered delay utilities */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* === CARD HOVER EFFECTS === */
+.product-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 238, 0.08);
+  border-color: #0000ee;
+}
+
+/* === HERO GRID PATTERN === */
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(0, 0, 238, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 238, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* === SCROLLBAR NONE === */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* === IMAGE SKELETON === */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
