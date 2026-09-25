@@ -20,7 +20,7 @@ class CheckHostingExpiration
             return $next($request);
         }
 
-        $dateStr = env('HOSTING_EXPIRATION_DATE', '2026-08-31');
+        $dateStr = config('app.hosting_expiration_date', '2026-08-31');
         $expirationDate = Carbon::parse($dateStr)->endOfDay();
         $isExpired = now()->greaterThan($expirationDate);
 

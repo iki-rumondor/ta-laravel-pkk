@@ -123,4 +123,11 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Hosting Expiration Date
+    |--------------------------------------------------------------------------
+    */
+    'hosting_expiration_date' => env('HOSTING_EXPIRATION_DATE', '2026-08-31'),
+
 ];
