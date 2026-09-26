@@ -36,7 +36,13 @@ class ProductTransaction extends Model
 
     protected $appends = [
         'status_label',
+        'payment_proof',
     ];
+
+    public function getPaymentProofAttribute(): ?string
+    {
+        return $this->proof_file;
+    }
 
     public function getStatusLabelAttribute(): string
     {

@@ -387,12 +387,13 @@ export default function Index({ transactions, currentTab, counts }) {
                 {/* Struk Bayar Warga */}
                 <div className="p-2.5 bg-slate-50 border border-[#d9d9d9] rounded-lg flex flex-col items-center text-center gap-2">
                   <span className="font-semibold text-slate-700">Struk Bayar Warga</span>
-                  {detailModalTx.payment_proof ? (
-                    <a href={`/storage/${detailModalTx.payment_proof}`} target="_blank" rel="noopener noreferrer" className="group">
+                  {(detailModalTx.proof_file || detailModalTx.payment_proof) ? (
+                    <a href={`/storage/${detailModalTx.proof_file || detailModalTx.payment_proof}`} target="_blank" rel="noopener noreferrer" className="group">
                       <img
-                        src={`/storage/${detailModalTx.payment_proof}`}
+                        src={`/storage/${detailModalTx.proof_file || detailModalTx.payment_proof}`}
                         alt="Struk Pembayaran"
                         className="w-20 h-20 object-cover rounded border border-[#d9d9d9] group-hover:opacity-80 transition-opacity"
+                        onError={(e) => { e.target.onerror = null; e.target.src = 'https://picsum.photos/200/200'; }}
                       />
                       <span className="text-[10px] text-primary underline block mt-1">Lihat Struk Full</span>
                     </a>
@@ -503,6 +504,33 @@ export default function Index({ transactions, currentTab, counts }) {
                 <p className="text-slate-600 leading-snug">
                   Pastikan dana sebesar Rp {Number(selectedTx.total_revenue).toLocaleString('id-ID')} telah masuk ke Rekening/QRIS Rekber Admin Desa. Konfirmasi ini akan meneruskan pesanan ke Penjual (10 Menit).
                 </p>
+
+                {(selectedTx.proof_file || selectedTx.payment_proof) ? (
+                  <div className="p-3 bg-white border border-[#d9d9d9] rounded-xl flex flex-col items-center gap-2">
+                    <span className="text-[11px] font-bold text-slate-700">Foto Struk Pembayaran Warga:</span>
+                    <a
+                      href={`/storage/${selectedTx.proof_file || selectedTx.payment_proof}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group block"
+                    >
+                      <img
+                        src={`/storage/${selectedTx.proof_file || selectedTx.payment_proof}`}
+                        alt="Struk Pembayaran Warga"
+                        className="max-h-56 object-contain rounded-lg border border-[#d9d9d9] group-hover:opacity-80 transition-opacity"
+                        onError={(e) => { e.target.onerror = null; e.target.src = 'https://picsum.photos/300/200'; }}
+                      />
+                      <span className="text-[10px] text-primary underline block mt-1 text-center font-semibold">
+                        Buka Ukuran Penuh &nearr;
+                      </span>
+                    </a>
+                  </div>
+                ) : (
+                  <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-800 text-center text-xs">
+                    Warga belum mengunggah foto struk transfer.
+                  </div>
+                )}
+
                 <div className="flex justify-end gap-2 pt-2 border-t border-[#d9d9d9]">
                   <Button variant="outline" onClick={() => setActionModalType(null)} className="py-1.5 px-3">Batal</Button>
                   <Button onClick={handleConfirmVerifyPayment} className="py-1.5 px-4 font-bold bg-emerald-600 hover:bg-emerald-700 text-white">
