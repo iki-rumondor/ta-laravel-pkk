@@ -27,9 +27,9 @@ export default function Dashboard({ metrics }) {
               <span className="text-2xl font-bold text-[#313131]">{metrics.totalShops}</span>
               <Store className="w-6 h-6 text-emerald-600" />
             </div>
-            <Link href={route('admin.shops.index')} className="text-[11px] text-[#0000ee] hover:underline font-medium">
-              Kelola Toko ({metrics.unverifiedShops} unverified) &rarr;
-            </Link>
+            <span className="text-[11px] text-slate-400 font-medium">
+              Toko Aktif Kader PKK
+            </span>
           </div>
 
           <div className="p-4 bg-white border border-[#d9d9d9] rounded flex flex-col justify-between gap-2">
