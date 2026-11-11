@@ -5,7 +5,7 @@ import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '.
 import { Badge } from '../../../Components/UI/Badge';
 import { Button } from '../../../Components/UI/Button';
 import { Dialog } from '../../../Components/UI/Dialog';
-import { DollarSign, ShieldCheck, RefreshCw, CheckCircle2, AlertTriangle, Eye, Upload, Store, User, ShoppingBag, Truck, Image as ImageIcon, CreditCard, Banknote } from 'lucide-react';
+import { DollarSign, ShieldCheck, RefreshCw, CheckCircle2, AlertTriangle, Eye, Upload, Store, User, ShoppingBag, Truck, Image as ImageIcon, CreditCard, Banknote, Trash2 } from 'lucide-react';
 
 export default function Index({ transactions, currentTab, counts }) {
   const [selectedTx, setSelectedTx] = useState(null);
@@ -13,6 +13,13 @@ export default function Index({ transactions, currentTab, counts }) {
   const [actionModalType, setActionModalType] = useState(null); // 'verify', 'disburse', 'refund'
   const [proofFile, setProofFile] = useState(null);
   const [adminNotes, setAdminNotes] = useState('');
+
+  // State untuk Pembersihan / Penghapusan Data Transaksi
+  const [selectedUuids, setSelectedUuids] = useState([]);
+  const [deleteModalTx, setDeleteModalTx] = useState(null);
+  const [isBulkDeleteOpen, setIsBulkDeleteOpen] = useState(false);
+  const [restoreStock, setRestoreStock] = useState(true);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const tabs = [
     { id: 'all', label: 'Semua Transaksi', count: counts.all },
@@ -22,7 +29,58 @@ export default function Index({ transactions, currentTab, counts }) {
   ];
 
   const handleTabChange = (tabId) => {
+    setSelectedUuids([]);
     router.get(route('admin.transactions.index'), { tab: tabId }, { preserveState: true });
+  };
+
+  const handleToggleSelectAll = () => {
+    const pageUuids = transactions.data.map((tx) => tx.uuid);
+    const allSelected = pageUuids.length > 0 && pageUuids.every((id) => selectedUuids.includes(id));
+
+    if (allSelected) {
+      setSelectedUuids(selectedUuids.filter((id) => !pageUuids.includes(id)));
+    } else {
+      const combined = Array.from(new Set([...selectedUuids, ...pageUuids]));
+      setSelectedUuids(combined);
+    }
+  };
+
+  const handleToggleSelectRow = (uuid) => {
+    if (selectedUuids.includes(uuid)) {
+      setSelectedUuids(selectedUuids.filter((id) => id !== uuid));
+    } else {
+      setSelectedUuids([...selectedUuids, uuid]);
+    }
+  };
+
+  const handleConfirmDeleteSingle = () => {
+    if (!deleteModalTx) return;
+    setIsDeleting(true);
+    router.delete(route('admin.transactions.destroy', deleteModalTx.uuid), {
+      data: { restore_stock: restoreStock },
+      preserveScroll: true,
+      onSuccess: () => {
+        setSelectedUuids((prev) => prev.filter((id) => id !== deleteModalTx.uuid));
+        setDeleteModalTx(null);
+      },
+      onFinish: () => setIsDeleting(false),
+    });
+  };
+
+  const handleConfirmBulkDelete = () => {
+    if (selectedUuids.length === 0) return;
+    setIsDeleting(true);
+    router.post(route('admin.transactions.bulk-destroy'), {
+      uuids: selectedUuids,
+      restore_stock: restoreStock,
+    }, {
+      preserveScroll: true,
+      onSuccess: () => {
+        setSelectedUuids([]);
+        setIsBulkDeleteOpen(false);
+      },
+      onFinish: () => setIsDeleting(false),
+    });
   };
 
   const openActionModal = (tx, type) => {
@@ -182,11 +240,57 @@ export default function Index({ transactions, currentTab, counts }) {
           ))}
         </div>
 
+        {/* Bulk Action Bar (muncul saat ada transaksi yang dicentang) */}
+        {selectedUuids.length > 0 && (
+          <div className="flex items-center justify-between p-3 bg-rose-50/80 border border-rose-200 rounded-2xl animate-in fade-in duration-150 shadow-2xs">
+            <div className="flex items-center gap-2.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-rose-600 animate-pulse" />
+              <p className="text-xs font-bold text-rose-950">
+                {selectedUuids.length} transaksi dipilih
+              </p>
+              <span className="text-[11px] text-rose-700 hidden sm:inline font-mono">
+                &bull; Bersihkan beberapa data tidak valid sekaligus
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setSelectedUuids([])}
+                className="py-1 px-3 text-xs min-h-[32px] text-slate-600 bg-white"
+              >
+                Batal Pilihan
+              </Button>
+              <Button
+                type="button"
+                variant="danger"
+                onClick={() => {
+                  setRestoreStock(true);
+                  setIsBulkDeleteOpen(true);
+                }}
+                className="py-1 px-3.5 text-xs min-h-[32px] font-bold"
+              >
+                <Trash2 className="w-3.5 h-3.5 mr-1.5" />
+                Hapus Terpilih ({selectedUuids.length})
+              </Button>
+            </div>
+          </div>
+        )}
+
         {/* Table Interface */}
         <div className="bg-white border border-[#d9d9d9] rounded-2xl overflow-hidden shadow-xs">
           <Table>
             <TableHeader>
               <TableRow>
+                <TableHead className="w-[44px] px-3 text-center">
+                  <input
+                    type="checkbox"
+                    checked={transactions.data.length > 0 && transactions.data.every((tx) => selectedUuids.includes(tx.uuid))}
+                    onChange={handleToggleSelectAll}
+                    className="w-4 h-4 rounded border-[#d9d9d9] text-primary focus:ring-primary cursor-pointer align-middle"
+                    aria-label="Pilih semua transaksi"
+                  />
+                </TableHead>
                 <TableHead className="w-[180px]">ID &amp; Tanggal</TableHead>
                 <TableHead>Produk &amp; Toko Penjual</TableHead>
                 <TableHead>Pembeli (Warga)</TableHead>
@@ -198,14 +302,29 @@ export default function Index({ transactions, currentTab, counts }) {
             <TableBody>
               {transactions.data.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={6} className="text-center py-12 text-slate-400 text-xs">
+                  <TableCell colSpan={7} className="text-center py-12 text-slate-400 text-xs">
                     <DollarSign className="w-8 h-8 text-slate-300 mx-auto mb-2" />
                     Tidak ada data transaksi untuk kategori filter ini.
                   </TableCell>
                 </TableRow>
               ) : (
                 transactions.data.map((tx) => (
-                  <TableRow key={tx.id} className="hover:bg-slate-50/80 transition-colors">
+                  <TableRow
+                    key={tx.id}
+                    className={`hover:bg-slate-50/80 transition-colors ${
+                      selectedUuids.includes(tx.uuid) ? 'bg-blue-50/30' : ''
+                    }`}
+                  >
+                    <TableCell className="px-3 text-center">
+                      <input
+                        type="checkbox"
+                        checked={selectedUuids.includes(tx.uuid)}
+                        onChange={() => handleToggleSelectRow(tx.uuid)}
+                        className="w-4 h-4 rounded border-[#d9d9d9] text-primary focus:ring-primary cursor-pointer align-middle"
+                        aria-label={`Pilih transaksi #${tx.uuid.substring(0, 8)}`}
+                      />
+                    </TableCell>
+
                     <TableCell className="font-mono text-xs">
                       <span className="font-bold text-[#313131]">#{tx.uuid.substring(0, 8)}</span>
                       <span className="text-[10px] text-slate-400 block mt-0.5">
@@ -271,6 +390,20 @@ export default function Index({ transactions, currentTab, counts }) {
                             Upload Refund
                           </Button>
                         )}
+
+                        {/* Tombol Hapus Transaksi */}
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={() => {
+                            setDeleteModalTx(tx);
+                            setRestoreStock(true);
+                          }}
+                          className="py-1 px-2 text-[11px] min-h-[32px] text-rose-600 border-rose-200 hover:bg-rose-50 hover:border-rose-300"
+                          title="Hapus / Bersihkan Transaksi"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </Button>
                       </div>
                     </TableCell>
                   </TableRow>
@@ -439,10 +572,25 @@ export default function Index({ transactions, currentTab, counts }) {
             </div>
 
             {/* Action Shortcuts inside Detail Modal */}
-            <div className="flex items-center justify-between pt-3 border-t border-[#d9d9d9]">
-              <Button variant="outline" onClick={() => setDetailModalTx(null)} className="py-1.5 px-4 text-xs font-semibold">
-                Tutup Detail
-              </Button>
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#d9d9d9]">
+              <div className="flex items-center gap-2">
+                <Button variant="outline" onClick={() => setDetailModalTx(null)} className="py-1.5 px-4 text-xs font-semibold">
+                  Tutup Detail
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => {
+                    const target = detailModalTx;
+                    setDetailModalTx(null);
+                    setDeleteModalTx(target);
+                    setRestoreStock(true);
+                  }}
+                  className="py-1.5 px-3 text-xs text-rose-600 border-rose-200 hover:bg-rose-50 font-semibold"
+                >
+                  <Trash2 className="w-3.5 h-3.5 mr-1" /> Hapus Transaksi Ini
+                </Button>
+              </div>
 
               <div className="flex items-center gap-2">
                 {detailModalTx.status === 'payment_submitted' && (
@@ -585,6 +733,133 @@ export default function Index({ transactions, currentTab, counts }) {
             )}
           </div>
         )}
+      </Dialog>
+
+      {/* Modal Konfirmasi Hapus Single Transaksi */}
+      <Dialog
+        isOpen={!!deleteModalTx}
+        onClose={() => !isDeleting && setDeleteModalTx(null)}
+        title={`Hapus Transaksi Rekber #${deleteModalTx?.uuid?.substring(0, 8)}`}
+        className="max-w-md"
+      >
+        {deleteModalTx && (
+          <div className="flex flex-col gap-4 text-xs">
+            <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl flex items-start gap-2.5 text-rose-900">
+              <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+              <div className="flex flex-col gap-1">
+                <p className="font-bold">Apakah Anda yakin ingin menghapus data transaksi ini?</p>
+                <p className="text-[11px] text-rose-800 leading-snug">
+                  Data transaksi ini akan dihapus permanen. Seluruh file foto struk/bukti transfer yang tersimpan juga akan otomatis dibersihkan dari server.
+                </p>
+              </div>
+            </div>
+
+            {/* Ringkasan Pesanan */}
+            <div className="p-3 bg-slate-50 border border-[#d9d9d9] rounded-xl flex flex-col gap-1.5">
+              <div className="flex justify-between items-center pb-1 border-b border-slate-200">
+                <span className="text-[10px] text-slate-400 font-mono">UUID: #{deleteModalTx.uuid.substring(0, 8)}</span>
+                <Badge status={deleteModalTx.status?.value || deleteModalTx.status}>
+                  {deleteModalTx.status_label}
+                </Badge>
+              </div>
+              <p className="font-bold text-[#313131] mt-1">{deleteModalTx.product?.name}</p>
+              <p className="text-slate-600">
+                Toko: <span className="font-semibold">{deleteModalTx.product?.shop?.name}</span> &bull; Pembeli: <span className="font-semibold">{deleteModalTx.user?.name}</span>
+              </p>
+              <p className="text-slate-600">
+                Jumlah: <span className="font-semibold font-mono">{deleteModalTx.quantity} {deleteModalTx.product?.unit}</span> &bull; Total: <span className="font-bold text-primary font-mono">Rp {Number(deleteModalTx.total_revenue).toLocaleString('id-ID')}</span>
+              </p>
+            </div>
+
+            {/* Opsi Kembalikan Stok */}
+            <label className="flex items-start gap-2.5 p-2.5 border border-[#d9d9d9] rounded-xl cursor-pointer hover:bg-slate-50 transition-colors">
+              <input
+                type="checkbox"
+                checked={restoreStock}
+                onChange={(e) => setRestoreStock(e.target.checked)}
+                className="w-4 h-4 mt-0.5 rounded border-[#d9d9d9] text-primary focus:ring-primary cursor-pointer shrink-0"
+              />
+              <div className="flex flex-col">
+                <span className="font-bold text-[#313131]">Kembalikan stok produk (+{deleteModalTx.quantity} {deleteModalTx.product?.unit})</span>
+                <span className="text-[10px] text-slate-500 leading-tight">Centang jika transaksi ini tidak valid/batal dan stok produk belum dikembalikan ke toko</span>
+              </div>
+            </label>
+
+            <div className="flex justify-end gap-2 pt-2 border-t border-[#d9d9d9]">
+              <Button
+                variant="outline"
+                onClick={() => setDeleteModalTx(null)}
+                disabled={isDeleting}
+                className="py-1.5 px-3 min-h-[36px]"
+              >
+                Batal
+              </Button>
+              <Button
+                variant="danger"
+                onClick={handleConfirmDeleteSingle}
+                disabled={isDeleting}
+                className="py-1.5 px-4 font-bold min-h-[36px]"
+              >
+                <Trash2 className="w-4 h-4 mr-1.5" />
+                {isDeleting ? 'Menghapus...' : 'Ya, Hapus Transaksi'}
+              </Button>
+            </div>
+          </div>
+        )}
+      </Dialog>
+
+      {/* Modal Konfirmasi Hapus Bulk Transaksi */}
+      <Dialog
+        isOpen={isBulkDeleteOpen}
+        onClose={() => !isDeleting && setIsBulkDeleteOpen(false)}
+        title={`Hapus Massal ${selectedUuids.length} Transaksi Terpilih`}
+        className="max-w-md"
+      >
+        <div className="flex flex-col gap-4 text-xs">
+          <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl flex items-start gap-2.5 text-rose-900">
+            <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+            <div className="flex flex-col gap-1">
+              <p className="font-bold">Apakah Anda yakin ingin menghapus {selectedUuids.length} data transaksi terpilih?</p>
+              <p className="text-[11px] text-rose-800 leading-snug">
+                Data transaksi yang dipilih akan dibersihkan permanen dari sistem beserta seluruh berkas foto bukti terkait.
+              </p>
+            </div>
+          </div>
+
+          {/* Opsi Kembalikan Stok */}
+          <label className="flex items-start gap-2.5 p-2.5 border border-[#d9d9d9] rounded-xl cursor-pointer hover:bg-slate-50 transition-colors">
+            <input
+              type="checkbox"
+              checked={restoreStock}
+              onChange={(e) => setRestoreStock(e.target.checked)}
+              className="w-4 h-4 mt-0.5 rounded border-[#d9d9d9] text-primary focus:ring-primary cursor-pointer shrink-0"
+            />
+            <div className="flex flex-col">
+              <span className="font-bold text-[#313131]">Kembalikan stok produk</span>
+              <span className="text-[10px] text-slate-500 leading-tight">Stok produk akan otomatis ditambah kembali untuk transaksi yang belum selesai/dibatalkan</span>
+            </div>
+          </label>
+
+          <div className="flex justify-end gap-2 pt-2 border-t border-[#d9d9d9]">
+            <Button
+              variant="outline"
+              onClick={() => setIsBulkDeleteOpen(false)}
+              disabled={isDeleting}
+              className="py-1.5 px-3 min-h-[36px]"
+            >
+              Batal
+            </Button>
+            <Button
+              variant="danger"
+              onClick={handleConfirmBulkDelete}
+              disabled={isDeleting}
+              className="py-1.5 px-4 font-bold min-h-[36px]"
+            >
+              <Trash2 className="w-4 h-4 mr-1.5" />
+              {isDeleting ? 'Membersihkan...' : `Ya, Hapus (${selectedUuids.length}) Transaksi`}
+            </Button>
+          </div>
+        </div>
       </Dialog>
     </AdminLayout>
   );

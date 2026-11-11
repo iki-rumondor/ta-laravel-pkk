@@ -15,7 +15,10 @@ class EnsureIsAdmin
         $user = Auth::user();
 
         if (!$user || !$user->isAdmin()) {
-            return redirect()->route('marketplace.index')->with('error', 'Akses khusus Admin Desa.');
+            if ($request->expectsJson()) {
+                abort(403, 'Akses khusus Admin Desa.');
+            }
+            return redirect()->route('warga.marketplace.index')->with('error', 'Akses khusus Admin Desa.');
         }
 
         return $next($request);

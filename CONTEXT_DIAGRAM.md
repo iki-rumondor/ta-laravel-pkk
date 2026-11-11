@@ -32,8 +32,8 @@ graph TD
     SYSTEM -- "- Alert Orderan Masuk" --> KADER
 
     %% Data Flows: Warga Desa
-    WARGA -- "- Data Registrasi Akun<br/>- Data Order PO Produk<br/>- Data Struk Transfer" --> SYSTEM
-    SYSTEM -- "- Status Order Rekber" --> WARGA
+    WARGA -- "- Data Order PO Produk<br/>- Data Struk Transfer Rekber<br/>- Konfirmasi Terima Barang" --> SYSTEM
+    SYSTEM -- "- Status Order Rekber<br/>- Feed Katalog & Rekomendasi" --> WARGA
 
     %% Data Flows: Pengunjung Publik
     PUBLIK -- "- Kueri Pencarian" --> SYSTEM
@@ -77,7 +77,6 @@ Berikut adalah rincian masukan (*inbound data*) dan keluaran (*outbound data*) u
 
 ### 3. Warga Desa (Pembeli / Citizen)
 - **Data Masuk ke Sistem (Inbound):**
-  - Data Registrasi & Akun Warga (Username, kata sandi, WA, alamat).
   - Data Pencarian & Filter Produk (Kueri pencarian produk UMKM desa).
   - Data Pesanan Order PO Produk (Kuantitas, catatan, dan alamat pengiriman).
   - Data Struk Transfer Bayar Rekber (`proof_file` dalam batas 15 menit).

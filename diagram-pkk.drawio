@@ -1,0 +1,887 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" version="24.0.0">
+  <diagram id="page_diagram_konteks" name="diagram konteks">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="ctx_system" value="SI-PKK &amp; Marketplace UP2K Desa" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="700" y="350" width="200" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="ctx_admin" value="Admin PKK Desa" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="200" y="150" width="180" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="ctx_kader" value="Kader PKK (Penjual UP2K)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="200" y="550" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="ctx_warga" value="Warga (Pembeli)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="380" width="180" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="ctx_e_admin_in" value="- Data Agenda Kegiatan PKK
+- Data Verifikasi Presensi Kegiatan
+- Data Kategori Produk
+- Verifikasi Pembayaran Rekber Warga
+- Struk Transfer Pencairan Kas ke Penjual
+- Struk Transfer Pembayaran Refund ke Pembeli" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="ctx_admin" target="ctx_system">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ctx_e_admin_out" value="- Laporan PDF Presensi Kegiatan PKK
+- Laporan PDF Omset Penjualan UP2K
+- Laporan PDF Pendataan Kader &amp; Toko
+- Laporan PDF Inventaris Katalog Produk
+- Data Pesanan Butuh Verifikasi Bayar
+- Data Pesanan Butuh Pencairan Dana
+- Data Pesanan Butuh Pembayaran Refund" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="ctx_system" target="ctx_admin">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ctx_e_kader_in" value="- Data Presensi (Swafoto Kehadiran)
+- Profil &amp; Operasional Toko UP2K
+- Data Produk (Stok, Harga, Foto)
+- Konfirmasi Ketersediaan Stok (10m)
+- Foto Bukti Serah Terima Barang (2h)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="ctx_kader" target="ctx_system">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ctx_e_kader_out" value="- Info Jadwal Agenda Kegiatan PKK
+- Status Verifikasi Kehadiran
+- Alert Pesanan Masuk (SLA 10m)
+- Instruksi Antar Barang (SLA 2 Jam)
+- Pembayaran Pencairan Dana Penjualan (Struk Transfer)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="ctx_system" target="ctx_kader">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ctx_e_warga_in" value="- Data Pesanan Produk (PO / Checkout)
+- Struk Transfer Bayar Kas Rekber (proof_file)
+- Konfirmasi Penerimaan Barang
+- Pengajuan Pembatalan Pesanan / Klaim Refund" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="ctx_warga" target="ctx_system">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ctx_e_warga_out" value="- Katalog &amp; Rekomendasi Produk UP2K
+- Status Progres Transaksi Rekber
+- Pembayaran Pengembalian Dana Refund (Struk Transfer Admin Membayar ke Pembeli)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="ctx_system" target="ctx_warga">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page_diagram_hierarki" name="diagram hierarki">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="h_root" value="SI-PKK &amp; Marketplace UP2K Desa" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0000ee;strokeColor=#0000aa;strokeWidth=2.5;fontColor=#ffffff;fontStyle=1;fontSize=14;align=center;" vertex="1" parent="1">
+          <mxGeometry x="750" y="50" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_proc_1" value="1. Manajemen Kegiatan &amp; Presensi PKK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="100" y="180" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_proc_2" value="2. Manajemen Toko &amp; Produk UP2K" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="540" y="180" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_proc_3" value="3. Manajemen Transaksi Rekber UP2K" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="980" y="180" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_proc_4" value="4. Manajemen Pelaporan Resmi PKK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="180" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_proc_1_1" value="1.1 Penjadwalan Agenda Kegiatan PKK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#313131;strokeWidth=1;fontColor=#313131;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="100" y="280" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_proc_1_2" value="1.2 Pengisian Presensi Kehadiran Kader" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#313131;strokeWidth=1;fontColor=#313131;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="100" y="370" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_proc_1_3" value="1.3 Verifikasi Presensi Kegiatan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#313131;strokeWidth=1;fontColor=#313131;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="100" y="460" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_proc_2_1" value="2.1 Pengelolaan Profil &amp; Status Toko UP2K" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#313131;strokeWidth=1;fontColor=#313131;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="540" y="280" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_proc_2_2" value="2.2 Pengelolaan Katalog &amp; Stok Produk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#313131;strokeWidth=1;fontColor=#313131;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="540" y="370" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_proc_2_3" value="2.3 Penelusuran &amp; Rekomendasi Produk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#313131;strokeWidth=1;fontColor=#313131;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="540" y="460" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_proc_3_1" value="3.1 Pemesanan Produk (PO / Checkout)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#313131;strokeWidth=1;fontColor=#313131;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="980" y="280" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_proc_3_2" value="3.2 Konfirmasi Ketersediaan Stok (SLA 10m)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#313131;strokeWidth=1;fontColor=#313131;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="980" y="370" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_proc_3_3" value="3.3 Pembayaran &amp; Verifikasi Rekber Kas Desa" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#313131;strokeWidth=1;fontColor=#313131;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="980" y="460" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_proc_3_4" value="3.4 Pengantaran &amp; Bukti Serah Terima (SLA 2h)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#313131;strokeWidth=1;fontColor=#313131;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="980" y="550" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_proc_3_5" value="3.5 Pencairan Dana Kas ke Penjual (Disbursement)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#313131;strokeWidth=1;fontColor=#313131;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="980" y="640" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_proc_3_6" value="3.6 Pengembalian Dana Kas ke Pembeli (Refund Rekber)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#313131;strokeWidth=1;fontColor=#313131;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="980" y="730" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_proc_4_1" value="4.1 Pelaporan Presensi Kegiatan PKK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#313131;strokeWidth=1;fontColor=#313131;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="280" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_proc_4_2" value="4.2 Pelaporan Omset Penjualan UP2K" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#313131;strokeWidth=1;fontColor=#313131;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="370" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_proc_4_3" value="4.3 Pelaporan Pendataan Kader &amp; Toko" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#313131;strokeWidth=1;fontColor=#313131;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="460" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_proc_4_4" value="4.4 Pelaporan Inventaris Katalog Produk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#313131;strokeWidth=1;fontColor=#313131;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="550" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_e_root_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="h_root" target="h_proc_1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_e_root_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="h_root" target="h_proc_2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_e_root_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="h_root" target="h_proc_3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_e_root_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="h_root" target="h_proc_4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_e_1_11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="h_proc_1" target="h_proc_1_1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_e_1_12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="h_proc_1" target="h_proc_1_2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_e_1_13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="h_proc_1" target="h_proc_1_3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_e_2_21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="h_proc_2" target="h_proc_2_1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_e_2_22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="h_proc_2" target="h_proc_2_2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_e_2_23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="h_proc_2" target="h_proc_2_3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_e_3_31" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="h_proc_3" target="h_proc_3_1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_e_3_32" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="h_proc_3" target="h_proc_3_2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_e_3_33" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="h_proc_3" target="h_proc_3_3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_e_3_34" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="h_proc_3" target="h_proc_3_4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_e_3_35" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="h_proc_3" target="h_proc_3_5">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_e_3_36" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="h_proc_3" target="h_proc_3_6">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_e_4_41" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="h_proc_4" target="h_proc_4_1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_e_4_42" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="h_proc_4" target="h_proc_4_2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_e_4_43" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="h_proc_4" target="h_proc_4_3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h_e_4_44" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="h_proc_4" target="h_proc_4_4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page_dfd_level_0" name="dfd level 0">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="d0_ent_admin" value="Admin PKK Desa" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="150" y="120" width="180" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="d0_ent_kader" value="Kader PKK (Penjual UP2K)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="150" y="650" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="d0_ent_warga" value="Warga (Pembeli)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="480" width="180" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="d0_proc_1" value="1.0 Manajemen Kegiatan &amp; Presensi PKK" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="550" y="100" width="180" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="d0_proc_2" value="2.0 Manajemen Toko &amp; Produk UP2K" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="550" y="400" width="180" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="d0_proc_3" value="3.0 Manajemen Transaksi Rekber UP2K" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="400" width="180" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="d0_proc_4" value="4.0 Manajemen Pelaporan Resmi PKK" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="100" width="180" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="d0_ds_1" value="D1: Data Kegiatan PKK" style="shape=partialRectangle;top=0;bottom=0;fillColor=#f1f5f9;strokeColor=#000000;strokeWidth=2;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="550" y="320" width="180" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="d0_ds_2" value="D2: Data Presensi Kegiatan" style="shape=partialRectangle;top=0;bottom=0;fillColor=#f1f5f9;strokeColor=#000000;strokeWidth=2;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="770" y="180" width="180" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="d0_ds_3" value="D3: Data Toko &amp; Kader UP2K" style="shape=partialRectangle;top=0;bottom=0;fillColor=#f1f5f9;strokeColor=#000000;strokeWidth=2;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="550" y="650" width="190" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="d0_ds_4" value="D4: Data Produk &amp; Kategori" style="shape=partialRectangle;top=0;bottom=0;fillColor=#f1f5f9;strokeColor=#000000;strokeWidth=2;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="770" y="470" width="190" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="d0_ds_5" value="D5: Data Transaksi Rekber" style="shape=partialRectangle;top=0;bottom=0;fillColor=#f1f5f9;strokeColor=#000000;strokeWidth=2;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="650" width="190" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="d0_e_adm_p1" value="Data Agenda &amp; Verifikasi Presensi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_ent_admin" target="d0_proc_1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_p1_ds1" value="Simpan Data Agenda Kegiatan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_proc_1" target="d0_ds_1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_ds1_p1" value="Data Jadwal Kegiatan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_ds_1" target="d0_proc_1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_p1_kader" value="Info Jadwal &amp; Status Kehadiran" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_proc_1" target="d0_ent_kader">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_kader_p1" value="Data Presensi (Swafoto/Lokasi)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_ent_kader" target="d0_proc_1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_p1_ds2" value="Simpan / Update Log Presensi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_proc_1" target="d0_ds_2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_ds2_p1" value="Data Log Presensi Masuk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_ds_2" target="d0_proc_1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_adm_p2" value="Data Kategori Produk &amp; Verifikasi Toko" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_ent_admin" target="d0_proc_2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_kader_p2" value="Data Profil Toko &amp; Katalog Produk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_ent_kader" target="d0_proc_2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_p2_ds3" value="Simpan Profil Toko &amp; Status Online" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_proc_2" target="d0_ds_3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_ds3_p2" value="Data Profil Toko UP2K" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_ds_3" target="d0_proc_2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_p2_ds4" value="Simpan / Update Produk &amp; Kategori" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_proc_2" target="d0_ds_4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_ds4_p2" value="Data Produk Aktif &amp; Stok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_ds_4" target="d0_proc_2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_p2_warga" value="Katalog Produk &amp; Rekomendasi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_proc_2" target="d0_ent_warga">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_warga_p3" value="Order PO, Struk Bayar, &amp; Konfirmasi/Batal" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_ent_warga" target="d0_proc_3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_p3_ds4" value="Potong Stok (PO) / Kembalikan Stok (Batal/Refund)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_proc_3" target="d0_ds_4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_ds4_p3" value="Data Ketersediaan Stok Produk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_ds_4" target="d0_proc_3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_p3_ds5" value="Simpan &amp; Update Status Siklus Rekber" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_proc_3" target="d0_ds_5">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_ds5_p3" value="Data Status Order, Struk Transfer, &amp; Bukti Serah Terima" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_ds_5" target="d0_proc_3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_p3_kader" value="Alert Pesanan Baru &amp; Dana Pencairan Kas (Admin Membayar ke Penjual)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_proc_3" target="d0_ent_kader">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_kader_p3" value="Konfirmasi Stok &amp; Foto Serah Terima (delivery_proof)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_ent_kader" target="d0_proc_3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_adm_p3" value="Verifikasi Bayar, Struk Cair ke Penjual, &amp; Struk Refund ke Pembeli" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_ent_admin" target="d0_proc_3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_p3_warga" value="Status Pesanan &amp; Dana Pengembalian Refund (Admin Membayar ke Pembeli)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_proc_3" target="d0_ent_warga">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_ds1_p4" value="Data Riwayat Kegiatan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_ds_1" target="d0_proc_4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_ds2_p4" value="Data Rekap Presensi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_ds_2" target="d0_proc_4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_ds3_p4" value="Data Kader &amp; Toko" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_ds_3" target="d0_proc_4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_ds4_p4" value="Data Inventaris Produk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_ds_4" target="d0_proc_4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_ds5_p4" value="Data Omset &amp; Transaksi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_ds_5" target="d0_proc_4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_adm_p4_req" value="Filter Periode &amp; Jenis Laporan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_ent_admin" target="d0_proc_4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_e_p4_adm" value="Dokumen PDF Laporan Resmi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="d0_proc_4" target="d0_ent_admin">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page_dfd_lvl1_p1" name="dfd level 1 - proses 1">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="p1_ent_admin" value="Admin PKK Desa" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="150" y="200" width="180" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_ent_kader" value="Kader PKK" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="350" width="180" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_proc_11" value="1.1 Penjadwalan Agenda Kegiatan PKK" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="450" y="120" width="160" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_proc_12" value="1.2 Pengisian Presensi Kehadiran Kader" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="800" y="320" width="160" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_proc_13" value="1.3 Verifikasi Presensi Kegiatan" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="450" y="400" width="160" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_ds_1" value="D1: Data Kegiatan PKK" style="shape=partialRectangle;top=0;bottom=0;fillColor=#f1f5f9;strokeColor=#000000;strokeWidth=2;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="650" y="180" width="180" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_ds_2" value="D2: Data Presensi Kegiatan" style="shape=partialRectangle;top=0;bottom=0;fillColor=#f1f5f9;strokeColor=#000000;strokeWidth=2;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="650" y="460" width="180" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_e_adm_11" value="Input Agenda Kegiatan &amp; Banner" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p1_ent_admin" target="p1_proc_11">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e_11_ds1" value="Simpan Data Agenda (start/end_time)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p1_proc_11" target="p1_ds_1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e_ds1_12" value="Data Jadwal Kegiatan Aktif" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p1_ds_1" target="p1_proc_12">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e_12_kdr" value="Informasi Agenda &amp; Batas Waktu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p1_proc_12" target="p1_ent_kader">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e_kdr_12" value="Upload Foto Presensi (attendance_image)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p1_ent_kader" target="p1_proc_12">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e_12_ds2" value="Simpan Log Presensi (is_accept: false)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p1_proc_12" target="p1_ds_2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e_ds2_13" value="Data Presensi Butuh Verifikasi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p1_ds_2" target="p1_proc_13">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e_adm_13" value="Verifikasi Kehadiran Kader" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p1_ent_admin" target="p1_proc_13">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e_13_ds2" value="Update Status Presensi (is_accept: true)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p1_proc_13" target="p1_ds_2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_e_13_kdr" value="Status Kehadiran Disetujui" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p1_proc_13" target="p1_ent_kader">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page_dfd_lvl1_p2" name="dfd level 1 - proses 2">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="p2_ent_admin" value="Admin PKK Desa" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="150" y="150" width="180" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_ent_kader" value="Kader PKK (Penjual UP2K)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="150" y="450" width="200" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_ent_warga" value="Warga (Pembeli)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="350" width="180" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_proc_21" value="2.1 Pengelolaan Profil &amp; Status Toko UP2K" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="500" y="150" width="160" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_proc_22" value="2.2 Pengelolaan Katalog &amp; Stok Produk" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="500" y="450" width="160" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_proc_23" value="2.3 Penelusuran &amp; Rekomendasi Produk" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="900" y="320" width="160" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_ds_3" value="D3: Data Toko &amp; Kader UP2K" style="shape=partialRectangle;top=0;bottom=0;fillColor=#f1f5f9;strokeColor=#000000;strokeWidth=2;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="700" y="220" width="180" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_ds_4" value="D4: Data Produk &amp; Kategori" style="shape=partialRectangle;top=0;bottom=0;fillColor=#f1f5f9;strokeColor=#000000;strokeWidth=2;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="700" y="500" width="180" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_e_adm_21" value="Data Kategori &amp; Verifikasi Toko" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p2_ent_admin" target="p2_proc_21">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2_e_kdr_21" value="Foto Sampul &amp; Toggle Online/Offline" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p2_ent_kader" target="p2_proc_21">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2_e_21_ds3" value="Update Status Toko (shop_image, is_online)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p2_proc_21" target="p2_ds_3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2_e_21_ds4" value="Simpan Master Data Kategori" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p2_proc_21" target="p2_ds_4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2_e_kdr_22" value="Data Produk (Nama, Harga, Stok, Foto)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p2_ent_kader" target="p2_proc_22">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2_e_22_ds4" value="Simpan / Update / Soft Delete Produk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p2_proc_22" target="p2_ds_4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2_e_ds4_23" value="Data Produk Aktif &amp; Stok &gt; 0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p2_ds_4" target="p2_proc_23">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2_e_ds3_23" value="Data Toko &amp; Kategori Pokja" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p2_ds_3" target="p2_proc_23">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2_e_wrg_23" value="Kueri Pencarian &amp; Filter Kategori" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p2_ent_warga" target="p2_proc_23">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2_e_23_wrg" value="Showcase Produk &amp; Rekomendasi Personal" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p2_proc_23" target="p2_ent_warga">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page_dfd_lvl1_p3" name="dfd level 1 - proses 3">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="p3_ent_warga" value="Warga (Pembeli)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="150" y="150" width="180" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_ent_kader" value="Kader PKK (Penjual UP2K)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="150" y="450" width="200" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_ent_admin" value="Admin PKK Desa" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="300" width="180" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_proc_31" value="3.1 Pemesanan Produk (PO / Checkout)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="500" y="80" width="160" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_proc_32" value="3.2 Konfirmasi Ketersediaan Stok" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="500" y="380" width="160" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_proc_33" value="3.3 Pembayaran &amp; Verifikasi Rekber Kas Desa" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="800" y="80" width="160" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_proc_34" value="3.4 Pengantaran &amp; Bukti Serah Terima" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="800" y="380" width="160" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_proc_35" value="3.5 Pencairan Dana Kas ke Penjual" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="150" width="160" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_proc_36" value="3.6 Pengembalian Dana Kas ke Pembeli (Refund)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="450" width="160" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_ds_4" value="D4: Data Produk &amp; Kategori" style="shape=partialRectangle;top=0;bottom=0;fillColor=#f1f5f9;strokeColor=#000000;strokeWidth=2;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="650" y="280" width="180" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_ds_5" value="D5: Data Transaksi Rekber" style="shape=partialRectangle;top=0;bottom=0;fillColor=#f1f5f9;strokeColor=#000000;strokeWidth=2;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="950" y="280" width="180" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_e_wrg_31" value="Submit Order PO (Qty &amp; Alamat)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_ent_warga" target="p3_proc_31">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_ds4_31" value="Cek Stok Produk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_ds_4" target="p3_proc_31">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_31_ds4" value="Potong Stok Sementara (decrement)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_proc_31" target="p3_ds_4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_31_ds5" value="Buat Transaksi Baru (pending_seller_confirmation)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_proc_31" target="p3_ds_5">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_ds5_32" value="Data Order Baru Masuk (Timer 10m)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_ds_5" target="p3_proc_32">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_32_kdr" value="Alert Konfirmasi Kesiapan Stok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_proc_32" target="p3_ent_kader">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_kdr_32" value="Konfirmasi Ketersediaan Stok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_ent_kader" target="p3_proc_32">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_32_ds5" value="Update Status (seller_confirmed, Timer Bayar 10m)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_proc_32" target="p3_ds_5">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_wrg_33" value="Upload Struk Transfer Kas Desa (proof_file)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_ent_warga" target="p3_proc_33">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_33_ds5a" value="Update Status (payment_submitted)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_proc_33" target="p3_ds_5">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_ds5_33" value="Data Struk Pembayaran Warga" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_ds_5" target="p3_proc_33">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_adm_33" value="Verifikasi Kas Rekber Masuk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_ent_admin" target="p3_proc_33">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_33_ds5b" value="Update Status (paid_to_admin, Timer SLA 2 Jam)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_proc_33" target="p3_ds_5">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_ds5_34" value="Data Order Terverifikasi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_ds_5" target="p3_proc_34">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_34_kdr" value="Instruksi Pengantaran (SLA 2 Jam)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_proc_34" target="p3_ent_kader">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_kdr_34" value="Upload Foto Serah Terima Wajah &amp; Produk (delivery_proof)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_ent_kader" target="p3_proc_34">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_34_ds5" value="Update Status (delivered)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_proc_34" target="p3_ds_5">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_wrg_35" value="Konfirmasi Penerimaan Barang" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_ent_warga" target="p3_proc_35">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_ds5_35" value="Data Order Delivered Siap Cair" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_ds_5" target="p3_proc_35">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_adm_35" value="Transfer Uang Kas &amp; Upload Struk Cair (disbursement_proof)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_ent_admin" target="p3_proc_35">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_35_ds5" value="Update Status Transaksi (completed)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_proc_35" target="p3_ds_5">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_35_kdr" value="Uang Hasil Penjualan &amp; Struk Transfer Pencairan Kas" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_proc_35" target="p3_ent_kader">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_wrg_36" value="Pengajuan Batal Pesanan / Timeout SLA 2 Jam" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_ent_warga" target="p3_proc_36">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_ds5_36" value="Data Order Refund Pending" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_ds_5" target="p3_proc_36">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_36_ds4" value="Kembalikan Stok Produk (increment)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_proc_36" target="p3_ds_4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_adm_36" value="Transfer Uang Refund &amp; Upload Struk (refund_proof)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_ent_admin" target="p3_proc_36">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_36_ds5" value="Update Status Transaksi (refunded_to_buyer)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_proc_36" target="p3_ds_5">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_e_36_wrg" value="Uang Pengembalian Dana (Refund) &amp; Struk Transfer Kas Rekber" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p3_proc_36" target="p3_ent_warga">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page_dfd_lvl1_p4" name="dfd level 1 - proses 4">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="p4_ent_admin" value="Admin PKK Desa" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="150" y="350" width="180" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_proc_41" value="4.1 Pelaporan Presensi Kegiatan PKK" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="600" y="80" width="160" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_proc_42" value="4.2 Pelaporan Omset Penjualan UP2K" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="600" y="280" width="160" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_proc_43" value="4.3 Pelaporan Pendataan Kader &amp; Toko" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="600" y="480" width="160" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_proc_44" value="4.4 Pelaporan Inventaris Katalog Produk" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="600" y="680" width="160" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_ds_1" value="D1: Data Kegiatan PKK" style="shape=partialRectangle;top=0;bottom=0;fillColor=#f1f5f9;strokeColor=#000000;strokeWidth=2;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="950" y="100" width="180" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_ds_2" value="D2: Data Presensi Kegiatan" style="shape=partialRectangle;top=0;bottom=0;fillColor=#f1f5f9;strokeColor=#000000;strokeWidth=2;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="950" y="160" width="180" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_ds_3" value="D3: Data Toko &amp; Kader UP2K" style="shape=partialRectangle;top=0;bottom=0;fillColor=#f1f5f9;strokeColor=#000000;strokeWidth=2;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="950" y="500" width="180" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_ds_4" value="D4: Data Produk &amp; Kategori" style="shape=partialRectangle;top=0;bottom=0;fillColor=#f1f5f9;strokeColor=#000000;strokeWidth=2;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="950" y="700" width="180" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_ds_5" value="D5: Data Transaksi Rekber" style="shape=partialRectangle;top=0;bottom=0;fillColor=#f1f5f9;strokeColor=#000000;strokeWidth=2;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="950" y="300" width="180" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_e_ds1_41" value="Data Kegiatan &amp; Tanggal Pelaksanaan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p4_ds_1" target="p4_proc_41">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4_e_ds2_41" value="Data Kehadiran Terverifikasi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p4_ds_2" target="p4_proc_41">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4_e_adm_41" value="Filter Rentang Tanggal Kegiatan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p4_ent_admin" target="p4_proc_41">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4_e_41_adm" value="Dokumen PDF Rekap Presensi Kegiatan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p4_proc_41" target="p4_ent_admin">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4_e_ds5_42" value="Data Transaksi Terverifikasi &amp; Omset" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p4_ds_5" target="p4_proc_42">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4_e_adm_42" value="Filter Periode &amp; Toko UP2K" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p4_ent_admin" target="p4_proc_42">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4_e_42_adm" value="Dokumen PDF Rekap Omset Penjualan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p4_proc_42" target="p4_ent_admin">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4_e_ds3_43" value="Data Profil Kader &amp; Toko Binaan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p4_ds_3" target="p4_proc_43">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4_e_adm_43" value="Permintaan Cetak Pendataan Kader" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p4_ent_admin" target="p4_proc_43">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4_e_43_adm" value="Dokumen PDF Pendataan Kader &amp; Toko" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p4_proc_43" target="p4_ent_admin">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4_e_ds4_44" value="Data Produk &amp; Kategori" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p4_ds_4" target="p4_proc_44">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4_e_adm_44" value="Filter Kategori &amp; Toko UP2K" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p4_ent_admin" target="p4_proc_44">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4_e_44_adm" value="Dokumen PDF Katalog Produk UP2K" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontColor=#313131;" edge="1" parent="1" source="p4_proc_44" target="p4_ent_admin">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -69,6 +69,8 @@ Route::middleware('auth')->group(function () {
         
         // Admin Rekber Transactions Management
         Route::get('/transactions', [AdminDashboardController::class, 'transactionsIndex'])->name('transactions.index');
+        Route::delete('/transactions/{transaction:uuid}', [ProductTransactionController::class, 'destroy'])->name('transactions.destroy');
+        Route::post('/transactions/bulk-destroy', [ProductTransactionController::class, 'bulkDestroy'])->name('transactions.bulk-destroy');
         
         // Admin Kader PKK Management
         Route::get('/kaders', [AdminDashboardController::class, 'kadersIndex'])->name('kaders.index');

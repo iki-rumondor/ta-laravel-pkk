@@ -186,4 +186,46 @@ class ProductTransactionController extends Controller
         $service->cancelOrder($transaction, TransactionStatusEnum::CANCELLED);
         return back()->with('success', 'Pesanan berhasil dibatalkan.');
     }
+
+    /**
+     * Hapus satu data transaksi (Khusus Admin Desa untuk membersihkan data tidak valid).
+     */
+    public function destroy(Request $request, ProductTransaction $transaction, ProductTransactionService $service): RedirectResponse
+    {
+        /** @var User $user */
+        $user = Auth::user();
+        if (!$user || !$user->isAdmin()) {
+            abort(403, 'Hanya Admin Desa yang berhak menghapus data transaksi.');
+        }
+
+        $restoreStock = $request->boolean('restore_stock', true);
+        $shortUuid = substr($transaction->uuid, 0, 8);
+
+        $service->deleteTransaction($transaction, $restoreStock);
+
+        return back()->with('success', "Data transaksi #{$shortUuid} berhasil dibersihkan dari sistem.");
+    }
+
+    /**
+     * Hapus massal beberapa data transaksi sekaligus (Khusus Admin Desa).
+     */
+    public function bulkDestroy(Request $request, ProductTransactionService $service): RedirectResponse
+    {
+        /** @var User $user */
+        $user = Auth::user();
+        if (!$user || !$user->isAdmin()) {
+            abort(403, 'Hanya Admin Desa yang berhak menghapus data transaksi.');
+        }
+
+        $validated = $request->validate([
+            'uuids' => ['required', 'array', 'min:1'],
+            'uuids.*' => ['required', 'string'],
+            'restore_stock' => ['nullable', 'boolean'],
+        ]);
+
+        $restoreStock = $request->boolean('restore_stock', true);
+        $deletedCount = $service->bulkDeleteTransactions($validated['uuids'], $restoreStock);
+
+        return back()->with('success', "Sebanyak {$deletedCount} data transaksi berhasil dibersihkan dari sistem.");
+    }
 }

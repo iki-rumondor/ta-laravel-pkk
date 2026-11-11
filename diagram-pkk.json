@@ -1,0 +1,1920 @@
+{
+  "version": "32.4.5",
+  "pages": [
+    {
+      "id": "page_diagram_konteks",
+      "name": "diagram konteks",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "ctx_system",
+          "type": "node",
+          "parent": "1",
+          "label": "SI-PKK & Marketplace UP2K Desa"
+        },
+        {
+          "id": "ctx_admin",
+          "type": "node",
+          "parent": "1",
+          "label": "Admin PKK Desa"
+        },
+        {
+          "id": "ctx_kader",
+          "type": "node",
+          "parent": "1",
+          "label": "Kader PKK (Penjual UP2K)"
+        },
+        {
+          "id": "ctx_warga",
+          "type": "node",
+          "parent": "1",
+          "label": "Warga (Pembeli)"
+        },
+        {
+          "id": "ctx_e_admin_in",
+          "type": "edge",
+          "parent": "1",
+          "source": "ctx_admin",
+          "target": "ctx_system"
+        },
+        {
+          "id": "ctx_e_admin_in_lbl",
+          "type": "node",
+          "parent": "ctx_e_admin_in",
+          "label": "- Data Agenda Kegiatan PKK\n- Data Verifikasi Presensi Kegiatan\n- Data Kategori Produk\n- Verifikasi Pembayaran Rekber Warga\n- Struk Transfer Pencairan Kas ke Penjual\n- Struk Transfer Pembayaran Refund ke Pembeli",
+          "html": "<div>- Data Agenda Kegiatan PKK</div><div>- Data Verifikasi Presensi Kegiatan</div><div>- Data Kategori Produk</div><div>- Verifikasi Pembayaran Rekber Warga</div><div>- Struk Transfer Pencairan Kas ke Penjual</div><div>- Struk Transfer Pembayaran Refund ke Pembeli</div>"
+        },
+        {
+          "id": "ctx_e_admin_out",
+          "type": "edge",
+          "parent": "1",
+          "source": "ctx_system",
+          "target": "ctx_admin"
+        },
+        {
+          "id": "ctx_e_admin_out_lbl",
+          "type": "node",
+          "parent": "ctx_e_admin_out",
+          "label": "- Laporan PDF Presensi Kegiatan PKK\n- Laporan PDF Omset Penjualan UP2K\n- Laporan PDF Pendataan Kader & Toko\n- Laporan PDF Inventaris Katalog Produk\n- Data Pesanan Butuh Verifikasi Bayar\n- Data Pesanan Butuh Pencairan Dana\n- Data Pesanan Butuh Pembayaran Refund",
+          "html": "<div>- Laporan PDF Presensi Kegiatan PKK</div><div>- Laporan PDF Omset Penjualan UP2K</div><div>- Laporan PDF Pendataan Kader & Toko</div><div>- Laporan PDF Inventaris Katalog Produk</div><div>- Data Pesanan Butuh Verifikasi Bayar</div><div>- Data Pesanan Butuh Pencairan Dana</div><div>- Data Pesanan Butuh Pembayaran Refund</div>"
+        },
+        {
+          "id": "ctx_e_kader_in",
+          "type": "edge",
+          "parent": "1",
+          "source": "ctx_kader",
+          "target": "ctx_system"
+        },
+        {
+          "id": "ctx_e_kader_in_lbl",
+          "type": "node",
+          "parent": "ctx_e_kader_in",
+          "label": "- Data Presensi (Swafoto Kehadiran)\n- Profil & Operasional Toko UP2K\n- Data Produk (Stok, Harga, Foto)\n- Konfirmasi Ketersediaan Stok (10m)\n- Foto Bukti Serah Terima Barang (2h)",
+          "html": "<div>- Data Presensi (Swafoto Kehadiran)</div><div>- Profil & Operasional Toko UP2K</div><div>- Data Produk (Stok, Harga, Foto)</div><div>- Konfirmasi Ketersediaan Stok (10m)</div><div>- Foto Bukti Serah Terima Barang (2h)</div>"
+        },
+        {
+          "id": "ctx_e_kader_out",
+          "type": "edge",
+          "parent": "1",
+          "source": "ctx_system",
+          "target": "ctx_kader"
+        },
+        {
+          "id": "ctx_e_kader_out_lbl",
+          "type": "node",
+          "parent": "ctx_e_kader_out",
+          "label": "- Info Jadwal Agenda Kegiatan PKK\n- Status Verifikasi Kehadiran\n- Alert Pesanan Masuk (SLA 10m)\n- Instruksi Antar Barang (SLA 2 Jam)\n- Pembayaran Pencairan Dana Penjualan (Struk Transfer)",
+          "html": "<div>- Info Jadwal Agenda Kegiatan PKK</div><div>- Status Verifikasi Kehadiran</div><div>- Alert Pesanan Masuk (SLA 10m)</div><div>- Instruksi Antar Barang (SLA 2 Jam)</div><div>- Pembayaran Pencairan Dana Penjualan (Struk Transfer)</div>"
+        },
+        {
+          "id": "ctx_e_warga_in",
+          "type": "edge",
+          "parent": "1",
+          "source": "ctx_warga",
+          "target": "ctx_system"
+        },
+        {
+          "id": "ctx_e_warga_in_lbl",
+          "type": "node",
+          "parent": "ctx_e_warga_in",
+          "label": "- Data Pesanan Produk (PO / Checkout)\n- Struk Transfer Bayar Kas Rekber (proof_file)\n- Konfirmasi Penerimaan Barang\n- Pengajuan Pembatalan Pesanan / Klaim Refund",
+          "html": "<div>- Data Pesanan Produk (PO / Checkout)</div><div>- Struk Transfer Bayar Kas Rekber (proof_file)</div><div>- Konfirmasi Penerimaan Barang</div><div>- Pengajuan Pembatalan Pesanan / Klaim Refund</div>"
+        },
+        {
+          "id": "ctx_e_warga_out",
+          "type": "edge",
+          "parent": "1",
+          "source": "ctx_system",
+          "target": "ctx_warga"
+        },
+        {
+          "id": "ctx_e_warga_out_lbl",
+          "type": "node",
+          "parent": "ctx_e_warga_out",
+          "label": "- Katalog & Rekomendasi Produk UP2K\n- Status Progres Transaksi Rekber\n- Pembayaran Pengembalian Dana Refund (Struk Transfer Admin Membayar ke Pembeli)",
+          "html": "<div>- Katalog & Rekomendasi Produk UP2K</div><div>- Status Progres Transaksi Rekber</div><div>- Pembayaran Pengembalian Dana Refund (Struk Transfer Admin Membayar ke Pembeli)</div>"
+        }
+      ]
+    },
+    {
+      "id": "page_diagram_hierarki",
+      "name": "diagram hierarki",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "h_root",
+          "type": "node",
+          "parent": "1",
+          "label": "SI-PKK & Marketplace UP2K Desa"
+        },
+        {
+          "id": "h_proc_1",
+          "type": "node",
+          "parent": "1",
+          "label": "1. Manajemen Kegiatan & Presensi PKK"
+        },
+        {
+          "id": "h_proc_2",
+          "type": "node",
+          "parent": "1",
+          "label": "2. Manajemen Toko & Produk UP2K"
+        },
+        {
+          "id": "h_proc_3",
+          "type": "node",
+          "parent": "1",
+          "label": "3. Manajemen Transaksi Rekber UP2K"
+        },
+        {
+          "id": "h_proc_4",
+          "type": "node",
+          "parent": "1",
+          "label": "4. Manajemen Pelaporan Resmi PKK"
+        },
+        {
+          "id": "h_e_root_1",
+          "type": "edge",
+          "parent": "1",
+          "source": "h_root",
+          "target": "h_proc_1"
+        },
+        {
+          "id": "h_e_root_2",
+          "type": "edge",
+          "parent": "1",
+          "source": "h_root",
+          "target": "h_proc_2"
+        },
+        {
+          "id": "h_e_root_3",
+          "type": "edge",
+          "parent": "1",
+          "source": "h_root",
+          "target": "h_proc_3"
+        },
+        {
+          "id": "h_e_root_4",
+          "type": "edge",
+          "parent": "1",
+          "source": "h_root",
+          "target": "h_proc_4"
+        },
+        {
+          "id": "h_proc_1_1",
+          "type": "node",
+          "parent": "1",
+          "label": "1.1 Penjadwalan Agenda Kegiatan PKK"
+        },
+        {
+          "id": "h_proc_1_2",
+          "type": "node",
+          "parent": "1",
+          "label": "1.2 Pengisian Presensi Kehadiran Kader"
+        },
+        {
+          "id": "h_proc_1_3",
+          "type": "node",
+          "parent": "1",
+          "label": "1.3 Verifikasi Presensi Kegiatan"
+        },
+        {
+          "id": "h_e_1_11",
+          "type": "edge",
+          "parent": "1",
+          "source": "h_proc_1",
+          "target": "h_proc_1_1"
+        },
+        {
+          "id": "h_e_1_12",
+          "type": "edge",
+          "parent": "1",
+          "source": "h_proc_1",
+          "target": "h_proc_1_2"
+        },
+        {
+          "id": "h_e_1_13",
+          "type": "edge",
+          "parent": "1",
+          "source": "h_proc_1",
+          "target": "h_proc_1_3"
+        },
+        {
+          "id": "h_proc_2_1",
+          "type": "node",
+          "parent": "1",
+          "label": "2.1 Pengelolaan Profil & Status Toko UP2K"
+        },
+        {
+          "id": "h_proc_2_2",
+          "type": "node",
+          "parent": "1",
+          "label": "2.2 Pengelolaan Katalog & Stok Produk"
+        },
+        {
+          "id": "h_proc_2_3",
+          "type": "node",
+          "parent": "1",
+          "label": "2.3 Penelusuran & Rekomendasi Produk"
+        },
+        {
+          "id": "h_e_2_21",
+          "type": "edge",
+          "parent": "1",
+          "source": "h_proc_2",
+          "target": "h_proc_2_1"
+        },
+        {
+          "id": "h_e_2_22",
+          "type": "edge",
+          "parent": "1",
+          "source": "h_proc_2",
+          "target": "h_proc_2_2"
+        },
+        {
+          "id": "h_e_2_23",
+          "type": "edge",
+          "parent": "1",
+          "source": "h_proc_2",
+          "target": "h_proc_2_3"
+        },
+        {
+          "id": "h_proc_3_1",
+          "type": "node",
+          "parent": "1",
+          "label": "3.1 Pemesanan Produk (PO / Checkout)"
+        },
+        {
+          "id": "h_proc_3_2",
+          "type": "node",
+          "parent": "1",
+          "label": "3.2 Konfirmasi Ketersediaan Stok (SLA 10m)"
+        },
+        {
+          "id": "h_proc_3_3",
+          "type": "node",
+          "parent": "1",
+          "label": "3.3 Pembayaran & Verifikasi Rekber Kas Desa"
+        },
+        {
+          "id": "h_proc_3_4",
+          "type": "node",
+          "parent": "1",
+          "label": "3.4 Pengantaran & Bukti Serah Terima (SLA 2h)"
+        },
+        {
+          "id": "h_proc_3_5",
+          "type": "node",
+          "parent": "1",
+          "label": "3.5 Pencairan Dana Kas ke Penjual (Disbursement)"
+        },
+        {
+          "id": "h_proc_3_6",
+          "type": "node",
+          "parent": "1",
+          "label": "3.6 Pengembalian Dana Kas ke Pembeli (Refund Rekber)"
+        },
+        {
+          "id": "h_e_3_31",
+          "type": "edge",
+          "parent": "1",
+          "source": "h_proc_3",
+          "target": "h_proc_3_1"
+        },
+        {
+          "id": "h_e_3_32",
+          "type": "edge",
+          "parent": "1",
+          "source": "h_proc_3",
+          "target": "h_proc_3_2"
+        },
+        {
+          "id": "h_e_3_33",
+          "type": "edge",
+          "parent": "1",
+          "source": "h_proc_3",
+          "target": "h_proc_3_3"
+        },
+        {
+          "id": "h_e_3_34",
+          "type": "edge",
+          "parent": "1",
+          "source": "h_proc_3",
+          "target": "h_proc_3_4"
+        },
+        {
+          "id": "h_e_3_35",
+          "type": "edge",
+          "parent": "1",
+          "source": "h_proc_3",
+          "target": "h_proc_3_5"
+        },
+        {
+          "id": "h_e_3_36",
+          "type": "edge",
+          "parent": "1",
+          "source": "h_proc_3",
+          "target": "h_proc_3_6"
+        },
+        {
+          "id": "h_proc_4_1",
+          "type": "node",
+          "parent": "1",
+          "label": "4.1 Pelaporan Presensi Kegiatan PKK"
+        },
+        {
+          "id": "h_proc_4_2",
+          "type": "node",
+          "parent": "1",
+          "label": "4.2 Pelaporan Omset Penjualan UP2K"
+        },
+        {
+          "id": "h_proc_4_3",
+          "type": "node",
+          "parent": "1",
+          "label": "4.3 Pelaporan Pendataan Kader & Toko"
+        },
+        {
+          "id": "h_proc_4_4",
+          "type": "node",
+          "parent": "1",
+          "label": "4.4 Pelaporan Inventaris Katalog Produk"
+        },
+        {
+          "id": "h_e_4_41",
+          "type": "edge",
+          "parent": "1",
+          "source": "h_proc_4",
+          "target": "h_proc_4_1"
+        },
+        {
+          "id": "h_e_4_42",
+          "type": "edge",
+          "parent": "1",
+          "source": "h_proc_4",
+          "target": "h_proc_4_2"
+        },
+        {
+          "id": "h_e_4_43",
+          "type": "edge",
+          "parent": "1",
+          "source": "h_proc_4",
+          "target": "h_proc_4_3"
+        },
+        {
+          "id": "h_e_4_44",
+          "type": "edge",
+          "parent": "1",
+          "source": "h_proc_4",
+          "target": "h_proc_4_4"
+        }
+      ]
+    },
+    {
+      "id": "page_dfd_level_0",
+      "name": "dfd level 0",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "d0_ent_admin",
+          "type": "node",
+          "parent": "1",
+          "label": "Admin PKK Desa"
+        },
+        {
+          "id": "d0_ent_kader",
+          "type": "node",
+          "parent": "1",
+          "label": "Kader PKK (Penjual UP2K)"
+        },
+        {
+          "id": "d0_ent_warga",
+          "type": "node",
+          "parent": "1",
+          "label": "Warga (Pembeli)"
+        },
+        {
+          "id": "d0_proc_1",
+          "type": "node",
+          "parent": "1",
+          "label": "1.0 Manajemen Kegiatan & Presensi PKK"
+        },
+        {
+          "id": "d0_proc_2",
+          "type": "node",
+          "parent": "1",
+          "label": "2.0 Manajemen Toko & Produk UP2K"
+        },
+        {
+          "id": "d0_proc_3",
+          "type": "node",
+          "parent": "1",
+          "label": "3.0 Manajemen Transaksi Rekber UP2K"
+        },
+        {
+          "id": "d0_proc_4",
+          "type": "node",
+          "parent": "1",
+          "label": "4.0 Manajemen Pelaporan Resmi PKK"
+        },
+        {
+          "id": "d0_ds_1",
+          "type": "node",
+          "parent": "1",
+          "label": "D1: Data Kegiatan PKK"
+        },
+        {
+          "id": "d0_ds_2",
+          "type": "node",
+          "parent": "1",
+          "label": "D2: Data Presensi Kegiatan"
+        },
+        {
+          "id": "d0_ds_3",
+          "type": "node",
+          "parent": "1",
+          "label": "D3: Data Toko & Kader UP2K"
+        },
+        {
+          "id": "d0_ds_4",
+          "type": "node",
+          "parent": "1",
+          "label": "D4: Data Produk & Kategori"
+        },
+        {
+          "id": "d0_ds_5",
+          "type": "node",
+          "parent": "1",
+          "label": "D5: Data Transaksi Rekber"
+        },
+        {
+          "id": "d0_e_adm_p1",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_ent_admin",
+          "target": "d0_proc_1"
+        },
+        {
+          "id": "d0_e_adm_p1_lbl",
+          "type": "node",
+          "parent": "d0_e_adm_p1",
+          "label": "Data Agenda & Verifikasi Presensi"
+        },
+        {
+          "id": "d0_e_p1_ds1",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_proc_1",
+          "target": "d0_ds_1"
+        },
+        {
+          "id": "d0_e_p1_ds1_lbl",
+          "type": "node",
+          "parent": "d0_e_p1_ds1",
+          "label": "Simpan Data Agenda Kegiatan"
+        },
+        {
+          "id": "d0_e_ds1_p1",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_ds_1",
+          "target": "d0_proc_1"
+        },
+        {
+          "id": "d0_e_ds1_p1_lbl",
+          "type": "node",
+          "parent": "d0_e_ds1_p1",
+          "label": "Data Jadwal Kegiatan"
+        },
+        {
+          "id": "d0_e_p1_kader",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_proc_1",
+          "target": "d0_ent_kader"
+        },
+        {
+          "id": "d0_e_p1_kader_lbl",
+          "type": "node",
+          "parent": "d0_e_p1_kader",
+          "label": "Info Jadwal & Status Kehadiran"
+        },
+        {
+          "id": "d0_e_kader_p1",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_ent_kader",
+          "target": "d0_proc_1"
+        },
+        {
+          "id": "d0_e_kader_p1_lbl",
+          "type": "node",
+          "parent": "d0_e_kader_p1",
+          "label": "Data Presensi (Swafoto/Lokasi)"
+        },
+        {
+          "id": "d0_e_p1_ds2",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_proc_1",
+          "target": "d0_ds_2"
+        },
+        {
+          "id": "d0_e_p1_ds2_lbl",
+          "type": "node",
+          "parent": "d0_e_p1_ds2",
+          "label": "Simpan / Update Log Presensi"
+        },
+        {
+          "id": "d0_e_ds2_p1",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_ds_2",
+          "target": "d0_proc_1"
+        },
+        {
+          "id": "d0_e_ds2_p1_lbl",
+          "type": "node",
+          "parent": "d0_e_ds2_p1",
+          "label": "Data Log Presensi Masuk"
+        },
+        {
+          "id": "d0_e_adm_p2",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_ent_admin",
+          "target": "d0_proc_2"
+        },
+        {
+          "id": "d0_e_adm_p2_lbl",
+          "type": "node",
+          "parent": "d0_e_adm_p2",
+          "label": "Data Kategori Produk & Verifikasi Toko"
+        },
+        {
+          "id": "d0_e_kader_p2",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_ent_kader",
+          "target": "d0_proc_2"
+        },
+        {
+          "id": "d0_e_kader_p2_lbl",
+          "type": "node",
+          "parent": "d0_e_kader_p2",
+          "label": "Data Profil Toko & Katalog Produk"
+        },
+        {
+          "id": "d0_e_p2_ds3",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_proc_2",
+          "target": "d0_ds_3"
+        },
+        {
+          "id": "d0_e_p2_ds3_lbl",
+          "type": "node",
+          "parent": "d0_e_p2_ds3",
+          "label": "Simpan Profil Toko & Status Online"
+        },
+        {
+          "id": "d0_e_ds3_p2",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_ds_3",
+          "target": "d0_proc_2"
+        },
+        {
+          "id": "d0_e_ds3_p2_lbl",
+          "type": "node",
+          "parent": "d0_e_ds3_p2",
+          "label": "Data Profil Toko UP2K"
+        },
+        {
+          "id": "d0_e_p2_ds4",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_proc_2",
+          "target": "d0_ds_4"
+        },
+        {
+          "id": "d0_e_p2_ds4_lbl",
+          "type": "node",
+          "parent": "d0_e_p2_ds4",
+          "label": "Simpan / Update Produk & Kategori"
+        },
+        {
+          "id": "d0_e_ds4_p2",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_ds_4",
+          "target": "d0_proc_2"
+        },
+        {
+          "id": "d0_e_ds4_p2_lbl",
+          "type": "node",
+          "parent": "d0_e_ds4_p2",
+          "label": "Data Produk Aktif & Stok"
+        },
+        {
+          "id": "d0_e_p2_warga",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_proc_2",
+          "target": "d0_ent_warga"
+        },
+        {
+          "id": "d0_e_p2_warga_lbl",
+          "type": "node",
+          "parent": "d0_e_p2_warga",
+          "label": "Katalog Produk & Rekomendasi"
+        },
+        {
+          "id": "d0_e_warga_p3",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_ent_warga",
+          "target": "d0_proc_3"
+        },
+        {
+          "id": "d0_e_warga_p3_lbl",
+          "type": "node",
+          "parent": "d0_e_warga_p3",
+          "label": "Order PO, Struk Bayar, & Konfirmasi/Batal"
+        },
+        {
+          "id": "d0_e_p3_ds4",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_proc_3",
+          "target": "d0_ds_4"
+        },
+        {
+          "id": "d0_e_p3_ds4_lbl",
+          "type": "node",
+          "parent": "d0_e_p3_ds4",
+          "label": "Potong Stok (PO) / Kembalikan Stok (Batal/Refund)"
+        },
+        {
+          "id": "d0_e_ds4_p3",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_ds_4",
+          "target": "d0_proc_3"
+        },
+        {
+          "id": "d0_e_ds4_p3_lbl",
+          "type": "node",
+          "parent": "d0_e_ds4_p3",
+          "label": "Data Ketersediaan Stok Produk"
+        },
+        {
+          "id": "d0_e_p3_ds5",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_proc_3",
+          "target": "d0_ds_5"
+        },
+        {
+          "id": "d0_e_p3_ds5_lbl",
+          "type": "node",
+          "parent": "d0_e_p3_ds5",
+          "label": "Simpan & Update Status Siklus Rekber"
+        },
+        {
+          "id": "d0_e_ds5_p3",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_ds_5",
+          "target": "d0_proc_3"
+        },
+        {
+          "id": "d0_e_ds5_p3_lbl",
+          "type": "node",
+          "parent": "d0_e_ds5_p3",
+          "label": "Data Status Order, Struk Transfer, & Bukti Serah Terima"
+        },
+        {
+          "id": "d0_e_p3_kader",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_proc_3",
+          "target": "d0_ent_kader"
+        },
+        {
+          "id": "d0_e_p3_kader_lbl",
+          "type": "node",
+          "parent": "d0_e_p3_kader",
+          "label": "Alert Pesanan Baru & Dana Pencairan Kas (Admin Membayar ke Penjual)"
+        },
+        {
+          "id": "d0_e_kader_p3",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_ent_kader",
+          "target": "d0_proc_3"
+        },
+        {
+          "id": "d0_e_kader_p3_lbl",
+          "type": "node",
+          "parent": "d0_e_kader_p3",
+          "label": "Konfirmasi Stok & Foto Serah Terima (delivery_proof)"
+        },
+        {
+          "id": "d0_e_adm_p3",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_ent_admin",
+          "target": "d0_proc_3"
+        },
+        {
+          "id": "d0_e_adm_p3_lbl",
+          "type": "node",
+          "parent": "d0_e_adm_p3",
+          "label": "Verifikasi Bayar, Struk Cair ke Penjual, & Struk Refund ke Pembeli"
+        },
+        {
+          "id": "d0_e_p3_warga",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_proc_3",
+          "target": "d0_ent_warga"
+        },
+        {
+          "id": "d0_e_p3_warga_lbl",
+          "type": "node",
+          "parent": "d0_e_p3_warga",
+          "label": "Status Pesanan & Dana Pengembalian Refund (Admin Membayar ke Pembeli)"
+        },
+        {
+          "id": "d0_e_ds1_p4",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_ds_1",
+          "target": "d0_proc_4"
+        },
+        {
+          "id": "d0_e_ds1_p4_lbl",
+          "type": "node",
+          "parent": "d0_e_ds1_p4",
+          "label": "Data Riwayat Kegiatan"
+        },
+        {
+          "id": "d0_e_ds2_p4",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_ds_2",
+          "target": "d0_proc_4"
+        },
+        {
+          "id": "d0_e_ds2_p4_lbl",
+          "type": "node",
+          "parent": "d0_e_ds2_p4",
+          "label": "Data Rekap Presensi"
+        },
+        {
+          "id": "d0_e_ds3_p4",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_ds_3",
+          "target": "d0_proc_4"
+        },
+        {
+          "id": "d0_e_ds3_p4_lbl",
+          "type": "node",
+          "parent": "d0_e_ds3_p4",
+          "label": "Data Kader & Toko"
+        },
+        {
+          "id": "d0_e_ds4_p4",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_ds_4",
+          "target": "d0_proc_4"
+        },
+        {
+          "id": "d0_e_ds4_p4_lbl",
+          "type": "node",
+          "parent": "d0_e_ds4_p4",
+          "label": "Data Inventaris Produk"
+        },
+        {
+          "id": "d0_e_ds5_p4",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_ds_5",
+          "target": "d0_proc_4"
+        },
+        {
+          "id": "d0_e_ds5_p4_lbl",
+          "type": "node",
+          "parent": "d0_e_ds5_p4",
+          "label": "Data Omset & Transaksi"
+        },
+        {
+          "id": "d0_e_adm_p4_req",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_ent_admin",
+          "target": "d0_proc_4"
+        },
+        {
+          "id": "d0_e_adm_p4_req_lbl",
+          "type": "node",
+          "parent": "d0_e_adm_p4_req",
+          "label": "Filter Periode & Jenis Laporan"
+        },
+        {
+          "id": "d0_e_p4_adm",
+          "type": "edge",
+          "parent": "1",
+          "source": "d0_proc_4",
+          "target": "d0_ent_admin"
+        },
+        {
+          "id": "d0_e_p4_adm_lbl",
+          "type": "node",
+          "parent": "d0_e_p4_adm",
+          "label": "Dokumen PDF Laporan Resmi"
+        }
+      ]
+    },
+    {
+      "id": "page_dfd_lvl1_p1",
+      "name": "dfd level 1 - proses 1",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "p1_ent_admin",
+          "type": "node",
+          "parent": "1",
+          "label": "Admin PKK Desa"
+        },
+        {
+          "id": "p1_ent_kader",
+          "type": "node",
+          "parent": "1",
+          "label": "Kader PKK"
+        },
+        {
+          "id": "p1_proc_11",
+          "type": "node",
+          "parent": "1",
+          "label": "1.1 Penjadwalan Agenda Kegiatan PKK"
+        },
+        {
+          "id": "p1_proc_12",
+          "type": "node",
+          "parent": "1",
+          "label": "1.2 Pengisian Presensi Kehadiran Kader"
+        },
+        {
+          "id": "p1_proc_13",
+          "type": "node",
+          "parent": "1",
+          "label": "1.3 Verifikasi Presensi Kegiatan"
+        },
+        {
+          "id": "p1_ds_1",
+          "type": "node",
+          "parent": "1",
+          "label": "D1: Data Kegiatan PKK"
+        },
+        {
+          "id": "p1_ds_2",
+          "type": "node",
+          "parent": "1",
+          "label": "D2: Data Presensi Kegiatan"
+        },
+        {
+          "id": "p1_e_adm_11",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1_ent_admin",
+          "target": "p1_proc_11"
+        },
+        {
+          "id": "p1_e_adm_11_lbl",
+          "type": "node",
+          "parent": "p1_e_adm_11",
+          "label": "Input Agenda Kegiatan & Banner"
+        },
+        {
+          "id": "p1_e_11_ds1",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1_proc_11",
+          "target": "p1_ds_1"
+        },
+        {
+          "id": "p1_e_11_ds1_lbl",
+          "type": "node",
+          "parent": "p1_e_11_ds1",
+          "label": "Simpan Data Agenda (start/end_time)"
+        },
+        {
+          "id": "p1_e_ds1_12",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1_ds_1",
+          "target": "p1_proc_12"
+        },
+        {
+          "id": "p1_e_ds1_12_lbl",
+          "type": "node",
+          "parent": "p1_e_ds1_12",
+          "label": "Data Jadwal Kegiatan Aktif"
+        },
+        {
+          "id": "p1_e_12_kdr",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1_proc_12",
+          "target": "p1_ent_kader"
+        },
+        {
+          "id": "p1_e_12_kdr_lbl",
+          "type": "node",
+          "parent": "p1_e_12_kdr",
+          "label": "Informasi Agenda & Batas Waktu"
+        },
+        {
+          "id": "p1_e_kdr_12",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1_ent_kader",
+          "target": "p1_proc_12"
+        },
+        {
+          "id": "p1_e_kdr_12_lbl",
+          "type": "node",
+          "parent": "p1_e_kdr_12",
+          "label": "Upload Foto Presensi (attendance_image)"
+        },
+        {
+          "id": "p1_e_12_ds2",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1_proc_12",
+          "target": "p1_ds_2"
+        },
+        {
+          "id": "p1_e_12_ds2_lbl",
+          "type": "node",
+          "parent": "p1_e_12_ds2",
+          "label": "Simpan Log Presensi (is_accept: false)"
+        },
+        {
+          "id": "p1_e_ds2_13",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1_ds_2",
+          "target": "p1_proc_13"
+        },
+        {
+          "id": "p1_e_ds2_13_lbl",
+          "type": "node",
+          "parent": "p1_e_ds2_13",
+          "label": "Data Presensi Butuh Verifikasi"
+        },
+        {
+          "id": "p1_e_adm_13",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1_ent_admin",
+          "target": "p1_proc_13"
+        },
+        {
+          "id": "p1_e_adm_13_lbl",
+          "type": "node",
+          "parent": "p1_e_adm_13",
+          "label": "Verifikasi Kehadiran Kader"
+        },
+        {
+          "id": "p1_e_13_ds2",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1_proc_13",
+          "target": "p1_ds_2"
+        },
+        {
+          "id": "p1_e_13_ds2_lbl",
+          "type": "node",
+          "parent": "p1_e_13_ds2",
+          "label": "Update Status Presensi (is_accept: true)"
+        },
+        {
+          "id": "p1_e_13_kdr",
+          "type": "edge",
+          "parent": "1",
+          "source": "p1_proc_13",
+          "target": "p1_ent_kader"
+        },
+        {
+          "id": "p1_e_13_kdr_lbl",
+          "type": "node",
+          "parent": "p1_e_13_kdr",
+          "label": "Status Kehadiran Disetujui"
+        }
+      ]
+    },
+    {
+      "id": "page_dfd_lvl1_p2",
+      "name": "dfd level 1 - proses 2",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "p2_ent_admin",
+          "type": "node",
+          "parent": "1",
+          "label": "Admin PKK Desa"
+        },
+        {
+          "id": "p2_ent_kader",
+          "type": "node",
+          "parent": "1",
+          "label": "Kader PKK (Penjual UP2K)"
+        },
+        {
+          "id": "p2_ent_warga",
+          "type": "node",
+          "parent": "1",
+          "label": "Warga (Pembeli)"
+        },
+        {
+          "id": "p2_proc_21",
+          "type": "node",
+          "parent": "1",
+          "label": "2.1 Pengelolaan Profil & Status Toko UP2K"
+        },
+        {
+          "id": "p2_proc_22",
+          "type": "node",
+          "parent": "1",
+          "label": "2.2 Pengelolaan Katalog & Stok Produk"
+        },
+        {
+          "id": "p2_proc_23",
+          "type": "node",
+          "parent": "1",
+          "label": "2.3 Penelusuran & Rekomendasi Produk"
+        },
+        {
+          "id": "p2_ds_3",
+          "type": "node",
+          "parent": "1",
+          "label": "D3: Data Toko & Kader UP2K"
+        },
+        {
+          "id": "p2_ds_4",
+          "type": "node",
+          "parent": "1",
+          "label": "D4: Data Produk & Kategori"
+        },
+        {
+          "id": "p2_e_adm_21",
+          "type": "edge",
+          "parent": "1",
+          "source": "p2_ent_admin",
+          "target": "p2_proc_21"
+        },
+        {
+          "id": "p2_e_adm_21_lbl",
+          "type": "node",
+          "parent": "p2_e_adm_21",
+          "label": "Data Kategori & Verifikasi Toko"
+        },
+        {
+          "id": "p2_e_kdr_21",
+          "type": "edge",
+          "parent": "1",
+          "source": "p2_ent_kader",
+          "target": "p2_proc_21"
+        },
+        {
+          "id": "p2_e_kdr_21_lbl",
+          "type": "node",
+          "parent": "p2_e_kdr_21",
+          "label": "Foto Sampul & Toggle Online/Offline"
+        },
+        {
+          "id": "p2_e_21_ds3",
+          "type": "edge",
+          "parent": "1",
+          "source": "p2_proc_21",
+          "target": "p2_ds_3"
+        },
+        {
+          "id": "p2_e_21_ds3_lbl",
+          "type": "node",
+          "parent": "p2_e_21_ds3",
+          "label": "Update Status Toko (shop_image, is_online)"
+        },
+        {
+          "id": "p2_e_21_ds4",
+          "type": "edge",
+          "parent": "1",
+          "source": "p2_proc_21",
+          "target": "p2_ds_4"
+        },
+        {
+          "id": "p2_e_21_ds4_lbl",
+          "type": "node",
+          "parent": "p2_e_21_ds4",
+          "label": "Simpan Master Data Kategori"
+        },
+        {
+          "id": "p2_e_kdr_22",
+          "type": "edge",
+          "parent": "1",
+          "source": "p2_ent_kader",
+          "target": "p2_proc_22"
+        },
+        {
+          "id": "p2_e_kdr_22_lbl",
+          "type": "node",
+          "parent": "p2_e_kdr_22",
+          "label": "Data Produk (Nama, Harga, Stok, Foto)"
+        },
+        {
+          "id": "p2_e_22_ds4",
+          "type": "edge",
+          "parent": "1",
+          "source": "p2_proc_22",
+          "target": "p2_ds_4"
+        },
+        {
+          "id": "p2_e_22_ds4_lbl",
+          "type": "node",
+          "parent": "p2_e_22_ds4",
+          "label": "Simpan / Update / Soft Delete Produk"
+        },
+        {
+          "id": "p2_e_ds4_23",
+          "type": "edge",
+          "parent": "1",
+          "source": "p2_ds_4",
+          "target": "p2_proc_23"
+        },
+        {
+          "id": "p2_e_ds4_23_lbl",
+          "type": "node",
+          "parent": "p2_e_ds4_23",
+          "label": "Data Produk Aktif & Stok > 0"
+        },
+        {
+          "id": "p2_e_ds3_23",
+          "type": "edge",
+          "parent": "1",
+          "source": "p2_ds_3",
+          "target": "p2_proc_23"
+        },
+        {
+          "id": "p2_e_ds3_23_lbl",
+          "type": "node",
+          "parent": "p2_e_ds3_23",
+          "label": "Data Toko & Kategori Pokja"
+        },
+        {
+          "id": "p2_e_wrg_23",
+          "type": "edge",
+          "parent": "1",
+          "source": "p2_ent_warga",
+          "target": "p2_proc_23"
+        },
+        {
+          "id": "p2_e_wrg_23_lbl",
+          "type": "node",
+          "parent": "p2_e_wrg_23",
+          "label": "Kueri Pencarian & Filter Kategori"
+        },
+        {
+          "id": "p2_e_23_wrg",
+          "type": "edge",
+          "parent": "1",
+          "source": "p2_proc_23",
+          "target": "p2_ent_warga"
+        },
+        {
+          "id": "p2_e_23_wrg_lbl",
+          "type": "node",
+          "parent": "p2_e_23_wrg",
+          "label": "Showcase Produk & Rekomendasi Personal"
+        }
+      ]
+    },
+    {
+      "id": "page_dfd_lvl1_p3",
+      "name": "dfd level 1 - proses 3",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "p3_ent_warga",
+          "type": "node",
+          "parent": "1",
+          "label": "Warga (Pembeli)"
+        },
+        {
+          "id": "p3_ent_kader",
+          "type": "node",
+          "parent": "1",
+          "label": "Kader PKK (Penjual UP2K)"
+        },
+        {
+          "id": "p3_ent_admin",
+          "type": "node",
+          "parent": "1",
+          "label": "Admin PKK Desa"
+        },
+        {
+          "id": "p3_proc_31",
+          "type": "node",
+          "parent": "1",
+          "label": "3.1 Pemesanan Produk (PO / Checkout)"
+        },
+        {
+          "id": "p3_proc_32",
+          "type": "node",
+          "parent": "1",
+          "label": "3.2 Konfirmasi Ketersediaan Stok"
+        },
+        {
+          "id": "p3_proc_33",
+          "type": "node",
+          "parent": "1",
+          "label": "3.3 Pembayaran & Verifikasi Rekber Kas Desa"
+        },
+        {
+          "id": "p3_proc_34",
+          "type": "node",
+          "parent": "1",
+          "label": "3.4 Pengantaran & Bukti Serah Terima"
+        },
+        {
+          "id": "p3_proc_35",
+          "type": "node",
+          "parent": "1",
+          "label": "3.5 Pencairan Dana Kas ke Penjual"
+        },
+        {
+          "id": "p3_proc_36",
+          "type": "node",
+          "parent": "1",
+          "label": "3.6 Pengembalian Dana Kas ke Pembeli (Refund)"
+        },
+        {
+          "id": "p3_ds_4",
+          "type": "node",
+          "parent": "1",
+          "label": "D4: Data Produk & Kategori"
+        },
+        {
+          "id": "p3_ds_5",
+          "type": "node",
+          "parent": "1",
+          "label": "D5: Data Transaksi Rekber"
+        },
+        {
+          "id": "p3_e_wrg_31",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_ent_warga",
+          "target": "p3_proc_31"
+        },
+        {
+          "id": "p3_e_wrg_31_lbl",
+          "type": "node",
+          "parent": "p3_e_wrg_31",
+          "label": "Submit Order PO (Qty & Alamat)"
+        },
+        {
+          "id": "p3_e_ds4_31",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_ds_4",
+          "target": "p3_proc_31"
+        },
+        {
+          "id": "p3_e_ds4_31_lbl",
+          "type": "node",
+          "parent": "p3_e_ds4_31",
+          "label": "Cek Stok Produk"
+        },
+        {
+          "id": "p3_e_31_ds4",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_proc_31",
+          "target": "p3_ds_4"
+        },
+        {
+          "id": "p3_e_31_ds4_lbl",
+          "type": "node",
+          "parent": "p3_e_31_ds4",
+          "label": "Potong Stok Sementara (decrement)"
+        },
+        {
+          "id": "p3_e_31_ds5",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_proc_31",
+          "target": "p3_ds_5"
+        },
+        {
+          "id": "p3_e_31_ds5_lbl",
+          "type": "node",
+          "parent": "p3_e_31_ds5",
+          "label": "Buat Transaksi Baru (pending_seller_confirmation)"
+        },
+        {
+          "id": "p3_e_ds5_32",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_ds_5",
+          "target": "p3_proc_32"
+        },
+        {
+          "id": "p3_e_ds5_32_lbl",
+          "type": "node",
+          "parent": "p3_e_ds5_32",
+          "label": "Data Order Baru Masuk (Timer 10m)"
+        },
+        {
+          "id": "p3_e_32_kdr",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_proc_32",
+          "target": "p3_ent_kader"
+        },
+        {
+          "id": "p3_e_32_kdr_lbl",
+          "type": "node",
+          "parent": "p3_e_32_kdr",
+          "label": "Alert Konfirmasi Kesiapan Stok"
+        },
+        {
+          "id": "p3_e_kdr_32",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_ent_kader",
+          "target": "p3_proc_32"
+        },
+        {
+          "id": "p3_e_kdr_32_lbl",
+          "type": "node",
+          "parent": "p3_e_kdr_32",
+          "label": "Konfirmasi Ketersediaan Stok"
+        },
+        {
+          "id": "p3_e_32_ds5",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_proc_32",
+          "target": "p3_ds_5"
+        },
+        {
+          "id": "p3_e_32_ds5_lbl",
+          "type": "node",
+          "parent": "p3_e_32_ds5",
+          "label": "Update Status (seller_confirmed, Timer Bayar 10m)"
+        },
+        {
+          "id": "p3_e_wrg_33",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_ent_warga",
+          "target": "p3_proc_33"
+        },
+        {
+          "id": "p3_e_wrg_33_lbl",
+          "type": "node",
+          "parent": "p3_e_wrg_33",
+          "label": "Upload Struk Transfer Kas Desa (proof_file)"
+        },
+        {
+          "id": "p3_e_33_ds5a",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_proc_33",
+          "target": "p3_ds_5"
+        },
+        {
+          "id": "p3_e_33_ds5a_lbl",
+          "type": "node",
+          "parent": "p3_e_33_ds5a",
+          "label": "Update Status (payment_submitted)"
+        },
+        {
+          "id": "p3_e_ds5_33",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_ds_5",
+          "target": "p3_proc_33"
+        },
+        {
+          "id": "p3_e_ds5_33_lbl",
+          "type": "node",
+          "parent": "p3_e_ds5_33",
+          "label": "Data Struk Pembayaran Warga"
+        },
+        {
+          "id": "p3_e_adm_33",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_ent_admin",
+          "target": "p3_proc_33"
+        },
+        {
+          "id": "p3_e_adm_33_lbl",
+          "type": "node",
+          "parent": "p3_e_adm_33",
+          "label": "Verifikasi Kas Rekber Masuk"
+        },
+        {
+          "id": "p3_e_33_ds5b",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_proc_33",
+          "target": "p3_ds_5"
+        },
+        {
+          "id": "p3_e_33_ds5b_lbl",
+          "type": "node",
+          "parent": "p3_e_33_ds5b",
+          "label": "Update Status (paid_to_admin, Timer SLA 2 Jam)"
+        },
+        {
+          "id": "p3_e_ds5_34",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_ds_5",
+          "target": "p3_proc_34"
+        },
+        {
+          "id": "p3_e_ds5_34_lbl",
+          "type": "node",
+          "parent": "p3_e_ds5_34",
+          "label": "Data Order Terverifikasi"
+        },
+        {
+          "id": "p3_e_34_kdr",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_proc_34",
+          "target": "p3_ent_kader"
+        },
+        {
+          "id": "p3_e_34_kdr_lbl",
+          "type": "node",
+          "parent": "p3_e_34_kdr",
+          "label": "Instruksi Pengantaran (SLA 2 Jam)"
+        },
+        {
+          "id": "p3_e_kdr_34",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_ent_kader",
+          "target": "p3_proc_34"
+        },
+        {
+          "id": "p3_e_kdr_34_lbl",
+          "type": "node",
+          "parent": "p3_e_kdr_34",
+          "label": "Upload Foto Serah Terima Wajah & Produk (delivery_proof)"
+        },
+        {
+          "id": "p3_e_34_ds5",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_proc_34",
+          "target": "p3_ds_5"
+        },
+        {
+          "id": "p3_e_34_ds5_lbl",
+          "type": "node",
+          "parent": "p3_e_34_ds5",
+          "label": "Update Status (delivered)"
+        },
+        {
+          "id": "p3_e_wrg_35",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_ent_warga",
+          "target": "p3_proc_35"
+        },
+        {
+          "id": "p3_e_wrg_35_lbl",
+          "type": "node",
+          "parent": "p3_e_wrg_35",
+          "label": "Konfirmasi Penerimaan Barang"
+        },
+        {
+          "id": "p3_e_ds5_35",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_ds_5",
+          "target": "p3_proc_35"
+        },
+        {
+          "id": "p3_e_ds5_35_lbl",
+          "type": "node",
+          "parent": "p3_e_ds5_35",
+          "label": "Data Order Delivered Siap Cair"
+        },
+        {
+          "id": "p3_e_adm_35",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_ent_admin",
+          "target": "p3_proc_35"
+        },
+        {
+          "id": "p3_e_adm_35_lbl",
+          "type": "node",
+          "parent": "p3_e_adm_35",
+          "label": "Transfer Uang Kas & Upload Struk Cair (disbursement_proof)"
+        },
+        {
+          "id": "p3_e_35_ds5",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_proc_35",
+          "target": "p3_ds_5"
+        },
+        {
+          "id": "p3_e_35_ds5_lbl",
+          "type": "node",
+          "parent": "p3_e_35_ds5",
+          "label": "Update Status Transaksi (completed)"
+        },
+        {
+          "id": "p3_e_35_kdr",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_proc_35",
+          "target": "p3_ent_kader"
+        },
+        {
+          "id": "p3_e_35_kdr_lbl",
+          "type": "node",
+          "parent": "p3_e_35_kdr",
+          "label": "Uang Hasil Penjualan & Struk Transfer Pencairan Kas"
+        },
+        {
+          "id": "p3_e_wrg_36",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_ent_warga",
+          "target": "p3_proc_36"
+        },
+        {
+          "id": "p3_e_wrg_36_lbl",
+          "type": "node",
+          "parent": "p3_e_wrg_36",
+          "label": "Pengajuan Batal Pesanan / Timeout SLA 2 Jam"
+        },
+        {
+          "id": "p3_e_ds5_36",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_ds_5",
+          "target": "p3_proc_36"
+        },
+        {
+          "id": "p3_e_ds5_36_lbl",
+          "type": "node",
+          "parent": "p3_e_ds5_36",
+          "label": "Data Order Refund Pending"
+        },
+        {
+          "id": "p3_e_36_ds4",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_proc_36",
+          "target": "p3_ds_4"
+        },
+        {
+          "id": "p3_e_36_ds4_lbl",
+          "type": "node",
+          "parent": "p3_e_36_ds4",
+          "label": "Kembalikan Stok Produk (increment)"
+        },
+        {
+          "id": "p3_e_adm_36",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_ent_admin",
+          "target": "p3_proc_36"
+        },
+        {
+          "id": "p3_e_adm_36_lbl",
+          "type": "node",
+          "parent": "p3_e_adm_36",
+          "label": "Transfer Uang Refund & Upload Struk (refund_proof)"
+        },
+        {
+          "id": "p3_e_36_ds5",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_proc_36",
+          "target": "p3_ds_5"
+        },
+        {
+          "id": "p3_e_36_ds5_lbl",
+          "type": "node",
+          "parent": "p3_e_36_ds5",
+          "label": "Update Status Transaksi (refunded_to_buyer)"
+        },
+        {
+          "id": "p3_e_36_wrg",
+          "type": "edge",
+          "parent": "1",
+          "source": "p3_proc_36",
+          "target": "p3_ent_warga"
+        },
+        {
+          "id": "p3_e_36_wrg_lbl",
+          "type": "node",
+          "parent": "p3_e_36_wrg",
+          "label": "Uang Pengembalian Dana (Refund) & Struk Transfer Kas Rekber"
+        }
+      ]
+    },
+    {
+      "id": "page_dfd_lvl1_p4",
+      "name": "dfd level 1 - proses 4",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "p4_ent_admin",
+          "type": "node",
+          "parent": "1",
+          "label": "Admin PKK Desa"
+        },
+        {
+          "id": "p4_proc_41",
+          "type": "node",
+          "parent": "1",
+          "label": "4.1 Pelaporan Presensi Kegiatan PKK"
+        },
+        {
+          "id": "p4_proc_42",
+          "type": "node",
+          "parent": "1",
+          "label": "4.2 Pelaporan Omset Penjualan UP2K"
+        },
+        {
+          "id": "p4_proc_43",
+          "type": "node",
+          "parent": "1",
+          "label": "4.3 Pelaporan Pendataan Kader & Toko"
+        },
+        {
+          "id": "p4_proc_44",
+          "type": "node",
+          "parent": "1",
+          "label": "4.4 Pelaporan Inventaris Katalog Produk"
+        },
+        {
+          "id": "p4_ds_1",
+          "type": "node",
+          "parent": "1",
+          "label": "D1: Data Kegiatan PKK"
+        },
+        {
+          "id": "p4_ds_2",
+          "type": "node",
+          "parent": "1",
+          "label": "D2: Data Presensi Kegiatan"
+        },
+        {
+          "id": "p4_ds_3",
+          "type": "node",
+          "parent": "1",
+          "label": "D3: Data Toko & Kader UP2K"
+        },
+        {
+          "id": "p4_ds_4",
+          "type": "node",
+          "parent": "1",
+          "label": "D4: Data Produk & Kategori"
+        },
+        {
+          "id": "p4_ds_5",
+          "type": "node",
+          "parent": "1",
+          "label": "D5: Data Transaksi Rekber"
+        },
+        {
+          "id": "p4_e_ds1_41",
+          "type": "edge",
+          "parent": "1",
+          "source": "p4_ds_1",
+          "target": "p4_proc_41"
+        },
+        {
+          "id": "p4_e_ds1_41_lbl",
+          "type": "node",
+          "parent": "p4_e_ds1_41",
+          "label": "Data Kegiatan & Tanggal Pelaksanaan"
+        },
+        {
+          "id": "p4_e_ds2_41",
+          "type": "edge",
+          "parent": "1",
+          "source": "p4_ds_2",
+          "target": "p4_proc_41"
+        },
+        {
+          "id": "p4_e_ds2_41_lbl",
+          "type": "node",
+          "parent": "p4_e_ds2_41",
+          "label": "Data Kehadiran Terverifikasi"
+        },
+        {
+          "id": "p4_e_adm_41",
+          "type": "edge",
+          "parent": "1",
+          "source": "p4_ent_admin",
+          "target": "p4_proc_41"
+        },
+        {
+          "id": "p4_e_adm_41_lbl",
+          "type": "node",
+          "parent": "p4_e_adm_41",
+          "label": "Filter Rentang Tanggal Kegiatan"
+        },
+        {
+          "id": "p4_e_41_adm",
+          "type": "edge",
+          "parent": "1",
+          "source": "p4_proc_41",
+          "target": "p4_ent_admin"
+        },
+        {
+          "id": "p4_e_41_adm_lbl",
+          "type": "node",
+          "parent": "p4_e_41_adm",
+          "label": "Dokumen PDF Rekap Presensi Kegiatan"
+        },
+        {
+          "id": "p4_e_ds5_42",
+          "type": "edge",
+          "parent": "1",
+          "source": "p4_ds_5",
+          "target": "p4_proc_42"
+        },
+        {
+          "id": "p4_e_ds5_42_lbl",
+          "type": "node",
+          "parent": "p4_e_ds5_42",
+          "label": "Data Transaksi Terverifikasi & Omset"
+        },
+        {
+          "id": "p4_e_adm_42",
+          "type": "edge",
+          "parent": "1",
+          "source": "p4_ent_admin",
+          "target": "p4_proc_42"
+        },
+        {
+          "id": "p4_e_adm_42_lbl",
+          "type": "node",
+          "parent": "p4_e_adm_42",
+          "label": "Filter Periode & Toko UP2K"
+        },
+        {
+          "id": "p4_e_42_adm",
+          "type": "edge",
+          "parent": "1",
+          "source": "p4_proc_42",
+          "target": "p4_ent_admin"
+        },
+        {
+          "id": "p4_e_42_adm_lbl",
+          "type": "node",
+          "parent": "p4_e_42_adm",
+          "label": "Dokumen PDF Rekap Omset Penjualan"
+        },
+        {
+          "id": "p4_e_ds3_43",
+          "type": "edge",
+          "parent": "1",
+          "source": "p4_ds_3",
+          "target": "p4_proc_43"
+        },
+        {
+          "id": "p4_e_ds3_43_lbl",
+          "type": "node",
+          "parent": "p4_e_ds3_43",
+          "label": "Data Profil Kader & Toko Binaan"
+        },
+        {
+          "id": "p4_e_adm_43",
+          "type": "edge",
+          "parent": "1",
+          "source": "p4_ent_admin",
+          "target": "p4_proc_43"
+        },
+        {
+          "id": "p4_e_adm_43_lbl",
+          "type": "node",
+          "parent": "p4_e_adm_43",
+          "label": "Permintaan Cetak Pendataan Kader"
+        },
+        {
+          "id": "p4_e_43_adm",
+          "type": "edge",
+          "parent": "1",
+          "source": "p4_proc_43",
+          "target": "p4_ent_admin"
+        },
+        {
+          "id": "p4_e_43_adm_lbl",
+          "type": "node",
+          "parent": "p4_e_43_adm",
+          "label": "Dokumen PDF Pendataan Kader & Toko"
+        },
+        {
+          "id": "p4_e_ds4_44",
+          "type": "edge",
+          "parent": "1",
+          "source": "p4_ds_4",
+          "target": "p4_proc_44"
+        },
+        {
+          "id": "p4_e_ds4_44_lbl",
+          "type": "node",
+          "parent": "p4_e_ds4_44",
+          "label": "Data Produk & Kategori"
+        },
+        {
+          "id": "p4_e_adm_44",
+          "type": "edge",
+          "parent": "1",
+          "source": "p4_ent_admin",
+          "target": "p4_proc_44"
+        },
+        {
+          "id": "p4_e_adm_44_lbl",
+          "type": "node",
+          "parent": "p4_e_adm_44",
+          "label": "Filter Kategori & Toko UP2K"
+        },
+        {
+          "id": "p4_e_44_adm",
+          "type": "edge",
+          "parent": "1",
+          "source": "p4_proc_44",
+          "target": "p4_ent_admin"
+        },
+        {
+          "id": "p4_e_44_adm_lbl",
+          "type": "node",
+          "parent": "p4_e_44_adm",
+          "label": "Dokumen PDF Katalog Produk UP2K"
+        }
+      ]
+    }
+  ]
+}

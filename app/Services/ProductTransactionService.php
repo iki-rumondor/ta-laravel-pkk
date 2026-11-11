@@ -6,10 +6,16 @@ use App\Enums\TransactionStatusEnum;
 use App\Models\Product;
 use App\Models\ProductTransaction;
 use App\Models\User;
+use App\Services\FileStorageService;
 use Illuminate\Support\Facades\DB;
 
 class ProductTransactionService
 {
+    public function __construct(
+        protected ?FileStorageService $fileStorage = null
+    ) {
+        $this->fileStorage = $fileStorage ?? app(FileStorageService::class);
+    }
     /**
      * Creates a new transaction (status: pending_seller_confirmation, expires_at: +10m) and decrements product stock.
      */
@@ -199,5 +205,54 @@ class ProductTransactionService
         }
 
         return $transaction;
+    }
+
+    /**
+     * Hapus transaksi, bersihkan file bukti transfer/pengantaran, dan kembalikan stok produk jika perlu.
+     */
+    public function deleteTransaction(ProductTransaction $transaction, bool $restoreStock = true): void
+    {
+        DB::transaction(function () use ($transaction, $restoreStock) {
+            // Kembalikan stok produk jika diminta dan produk masih tersedia
+            if ($restoreStock && $transaction->product) {
+                $stockAlreadyRestored = in_array($transaction->status, [
+                    TransactionStatusEnum::CANCELLED,
+                    TransactionStatusEnum::CANCELLED_TIMEOUT,
+                    TransactionStatusEnum::REFUNDED_TO_BUYER,
+                ]);
+
+                if (!$stockAlreadyRestored) {
+                    $transaction->product->increment('stock', $transaction->quantity);
+                }
+            }
+
+            // Hapus file-file bukti yang tersimpan di storage
+            $this->fileStorage->delete($transaction->proof_file);
+            $this->fileStorage->delete($transaction->refund_proof);
+            $this->fileStorage->delete($transaction->delivery_proof);
+            $this->fileStorage->delete($transaction->disbursement_proof);
+
+            // Hapus record transaksi
+            $transaction->delete();
+        });
+    }
+
+    /**
+     * Hapus massal beberapa transaksi berdasarkan array UUID.
+     *
+     * @param array<string> $uuids
+     * @return int Jumlah transaksi yang berhasil dihapus
+     */
+    public function bulkDeleteTransactions(array $uuids, bool $restoreStock = true): int
+    {
+        return DB::transaction(function () use ($uuids, $restoreStock) {
+            $transactions = ProductTransaction::with('product')->whereIn('uuid', $uuids)->get();
+            $count = 0;
+            foreach ($transactions as $transaction) {
+                $this->deleteTransaction($transaction, $restoreStock);
+                $count++;
+            }
+            return $count;
+        });
     }
 }

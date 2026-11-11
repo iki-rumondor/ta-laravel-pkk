@@ -33,4 +33,14 @@ class ProductTransactionPolicy
     {
         return $user->isAdmin();
     }
+
+    public function delete(User $user, ProductTransaction $transaction): bool
+    {
+        return $user->isAdmin();
+    }
+
+    public function deleteAny(User $user): bool
+    {
+        return $user->isAdmin();
+    }
 }
