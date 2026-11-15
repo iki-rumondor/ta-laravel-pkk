@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+
+# Path direktori target di home user hosting
+TARGET_DIR="$HOME/addons/pkk.weebs-project.web.id"
+
+# 1. Cek apakah folder target ada
+if [ ! -d "$TARGET_DIR" ]; then
+    # Jika tidak ada, selesaikan proses tanpa error
+    exit 0
+fi
+
+echo "🔍 Folder target ditemukan: $TARGET_DIR"
+
+# 2. Tentukan letak folder build di repo ini (Laravel Vite output)
+REPO_DIR="$(git rev-parse --show-toplevel)"
+SRC_BUILD=""
+
+if [ -d "$REPO_DIR/public/build" ]; then
+    SRC_BUILD="$REPO_DIR/public/build"
+elif [ -d "$REPO_DIR/build" ]; then
+    SRC_BUILD="$REPO_DIR/build"
+fi
+
+if [ -z "$SRC_BUILD" ]; then
+    echo "⚠️ Folder build tidak ditemukan di repo ($REPO_DIR/public/build)."
+    exit 0
+fi
+
+# 3. Hapus folder build lama di target jika ada
+if [ -d "$TARGET_DIR/build" ]; then
+    echo "🗑️ Menghapus folder build lama di $TARGET_DIR/build..."
+    rm -rf "$TARGET_DIR/build"
+fi
+
+# 4. Copy folder build terbaru dari repo ke target
+echo "📋 Menyalin folder build dari $SRC_BUILD ke $TARGET_DIR/build..."
+cp -r "$SRC_BUILD" "$TARGET_DIR/build"
+
+echo "✅ Berhasil memperbarui folder build di $TARGET_DIR!"
+exit 0
