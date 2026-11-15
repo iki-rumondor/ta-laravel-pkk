@@ -14,7 +14,7 @@
 /.zed
 /auth.json
 /node_modules
-/public/build
+# /public/build (Diizinkan masuk git agar server hosting tanpa Node.js bisa menerima aset build)
 /public/fonts-manifest.dev.json
 /public/hot
 /public/storage

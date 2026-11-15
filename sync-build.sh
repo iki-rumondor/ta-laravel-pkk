@@ -31,12 +31,11 @@ elif [ -d "$REPO_DIR/build" ]; then
     SRC_BUILD="$REPO_DIR/build"
 fi
 
-# Jika folder build belum ada di repo, tawarkan/beri tahu untuk build
+# Jika folder build belum ada di repo
 if [ -z "$SRC_BUILD" ]; then
     echo "⚠️  Folder build tidak ditemukan di repo ($REPO_DIR/public/build)."
-    echo "    Menjalankan 'npm run build' terlebih dahulu..."
-    (cd "$REPO_DIR" && npm run build)
-    SRC_BUILD="$REPO_DIR/public/build"
+    echo "    Pastikan Anda sudah menjalankan 'npm run build' di komputer lokal dan meng-commit hasilnya."
+    exit 0
 fi
 
 # 3. Hapus folder build lama di direktori target jika ada
