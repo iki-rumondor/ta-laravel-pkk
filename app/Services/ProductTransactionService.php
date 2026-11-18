@@ -161,9 +161,9 @@ class ProductTransactionService
     /**
      * Cancel Order & Restore Stock
      */
-    public function cancelOrder(ProductTransaction $transaction, TransactionStatusEnum $cancelStatus = TransactionStatusEnum::CANCELLED): ProductTransaction
+    public function cancelOrder(ProductTransaction $transaction, TransactionStatusEnum $cancelStatus = TransactionStatusEnum::CANCELLED, ?string $adminNotes = null): ProductTransaction
     {
-        return DB::transaction(function () use ($transaction, $cancelStatus) {
+        return DB::transaction(function () use ($transaction, $cancelStatus, $adminNotes) {
             $isPaidToAdmin = in_array($transaction->status, [
                 TransactionStatusEnum::PAID_TO_ADMIN,
                 TransactionStatusEnum::DELIVERY_IN_PROGRESS,
@@ -171,21 +171,26 @@ class ProductTransactionService
 
             // Restore stock if not completed
             if (!in_array($transaction->status, [TransactionStatusEnum::COMPLETED, TransactionStatusEnum::REFUNDED_TO_BUYER, TransactionStatusEnum::CANCELLED, TransactionStatusEnum::CANCELLED_TIMEOUT])) {
-                $transaction->product->increment('stock', $transaction->quantity);
+                $transaction->product?->increment('stock', $transaction->quantity);
+            }
+
+            $extraAttributes = [];
+            if ($adminNotes !== null && trim($adminNotes) !== '') {
+                $extraAttributes['admin_notes'] = trim($adminNotes);
             }
 
             // If money is with admin, transition to REFUND_PENDING
             if ($isPaidToAdmin) {
-                $transaction->update([
+                $transaction->update(array_merge([
                     'status' => TransactionStatusEnum::REFUND_PENDING,
                     'refund_requested_at' => now(),
                     'expires_at' => null,
-                ]);
+                ], $extraAttributes));
             } else {
-                $transaction->update([
+                $transaction->update(array_merge([
                     'status' => $cancelStatus,
                     'expires_at' => null,
-                ]);
+                ], $extraAttributes));
             }
 
             return $transaction;

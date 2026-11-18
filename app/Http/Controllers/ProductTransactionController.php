@@ -188,6 +188,37 @@ class ProductTransactionController extends Controller
     }
 
     /**
+     * Admin membatalkan pesanan berstatus Siap Diantar (PAID_TO_ADMIN)
+     * ketika penjual tidak mengirimkan pesanan dalam waktu yang wajar.
+     */
+    public function adminCancel(Request $request, ProductTransaction $transaction, ProductTransactionService $service): RedirectResponse
+    {
+        /** @var User $user */
+        $user = Auth::user();
+        if (!$user || !$user->isAdmin()) {
+            abort(403, 'Hanya Admin Desa yang berhak membatalkan pesanan ini.');
+        }
+
+        if ($transaction->status !== TransactionStatusEnum::PAID_TO_ADMIN) {
+            return back()->with('error', 'Hanya pesanan dengan status Pesanan Diproses / Siap Diantar yang dapat dibatalkan oleh Admin.');
+        }
+
+        $validated = $request->validate([
+            'admin_notes' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        $service->cancelOrder(
+            $transaction,
+            TransactionStatusEnum::CANCELLED,
+            $validated['admin_notes'] ?? null
+        );
+
+        $shortUuid = substr($transaction->uuid, 0, 8);
+
+        return back()->with('success', "Pesanan #{$shortUuid} berhasil dibatalkan. Stok produk dikembalikan dan transaksi masuk ke antrean Perlu Refund Admin Desa.");
+    }
+
+    /**
      * Hapus satu data transaksi (Khusus Admin Desa untuk membersihkan data tidak valid).
      */
     public function destroy(Request $request, ProductTransaction $transaction, ProductTransactionService $service): RedirectResponse

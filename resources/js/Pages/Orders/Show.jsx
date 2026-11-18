@@ -343,8 +343,13 @@ export default function Show({ transaction }) {
                 <AlertTriangle className="w-4 h-4 text-rose-600" /> Tahap Refund: Pengembalian Uang ke Pembeli
               </h3>
               <p className="text-xs text-rose-800 leading-relaxed">
-                Penjual tidak mengantar pesanan dalam SLA 2 Jam. Admin Desa wajib mentransfer kembali dana kas sebesar **Rp {Number(transaction.total_revenue).toLocaleString('id-ID')}** ke Pembeli.
+                Penjual tidak mengantar pesanan dalam waktu yang wajar atau pesanan dibatalkan. Admin Desa wajib mentransfer kembali dana kas sebesar **Rp {Number(transaction.total_revenue).toLocaleString('id-ID')}** ke Pembeli.
               </p>
+              {transaction.admin_notes && (
+                <div className="p-2.5 bg-white/80 border border-rose-200 rounded-lg text-xs text-rose-950">
+                  <span className="font-bold">Catatan Admin:</span> {transaction.admin_notes}
+                </div>
+              )}
               {isAdmin && (
                 <form onSubmit={handleAdminRefund} className="flex flex-col gap-3 pt-2 border-t border-rose-200">
                   <div className="flex flex-col gap-1">

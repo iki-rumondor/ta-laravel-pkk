@@ -47,6 +47,9 @@ class AdminDashboardController extends Controller
             ->when($tabFilter === 'verify_payment', function ($q) {
                 $q->where('status', 'payment_submitted');
             })
+            ->when($tabFilter === 'ready_delivery', function ($q) {
+                $q->where('status', 'paid_to_admin');
+            })
             ->when($tabFilter === 'refund_pending', function ($q) {
                 $q->where('status', 'refund_pending');
             })
@@ -59,6 +62,7 @@ class AdminDashboardController extends Controller
 
         $counts = [
             'verify_payment' => ProductTransaction::where('status', 'payment_submitted')->count(),
+            'ready_delivery' => ProductTransaction::where('status', 'paid_to_admin')->count(),
             'refund_pending' => ProductTransaction::where('status', 'refund_pending')->count(),
             'disburse_pending' => ProductTransaction::where('status', 'delivered')->count(),
             'all' => ProductTransaction::count(),

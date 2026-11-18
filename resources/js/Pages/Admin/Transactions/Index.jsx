@@ -10,9 +10,10 @@ import { DollarSign, ShieldCheck, RefreshCw, CheckCircle2, AlertTriangle, Eye, U
 export default function Index({ transactions, currentTab, counts }) {
   const [selectedTx, setSelectedTx] = useState(null);
   const [detailModalTx, setDetailModalTx] = useState(null);
-  const [actionModalType, setActionModalType] = useState(null); // 'verify', 'disburse', 'refund'
+  const [actionModalType, setActionModalType] = useState(null); // 'verify', 'disburse', 'refund', 'cancel'
   const [proofFile, setProofFile] = useState(null);
   const [adminNotes, setAdminNotes] = useState('');
+  const [isCancelling, setIsCancelling] = useState(false);
 
   // State untuk Pembersihan / Penghapusan Data Transaksi
   const [selectedUuids, setSelectedUuids] = useState([]);
@@ -24,6 +25,7 @@ export default function Index({ transactions, currentTab, counts }) {
   const tabs = [
     { id: 'all', label: 'Semua Transaksi', count: counts.all },
     { id: 'verify_payment', label: '1. Verifikasi Bayar Warga', count: counts.verify_payment, badgeColor: 'bg-amber-100 text-amber-900 border-amber-300' },
+    { id: 'ready_delivery', label: 'Siap Diantar', count: counts.ready_delivery, badgeColor: 'bg-emerald-100 text-emerald-900 border-emerald-300' },
     { id: 'disburse_pending', label: '2. Perlu Pencairan Toko', count: counts.disburse_pending, badgeColor: 'bg-blue-100 text-blue-900 border-blue-300' },
     { id: 'refund_pending', label: '3. Perlu Refund Warga', count: counts.refund_pending, badgeColor: 'bg-rose-100 text-rose-900 border-rose-300' },
   ];
@@ -129,6 +131,23 @@ export default function Index({ transactions, currentTab, counts }) {
         setActionModalType(null);
         setDetailModalTx(null);
       },
+    });
+  };
+
+  const handleConfirmCancel = (e) => {
+    e.preventDefault();
+    if (!selectedTx) return;
+
+    setIsCancelling(true);
+    router.post(route('admin.orders.cancel', selectedTx.uuid), {
+      admin_notes: adminNotes,
+    }, {
+      preserveScroll: true,
+      onSuccess: () => {
+        setActionModalType(null);
+        setDetailModalTx(null);
+      },
+      onFinish: () => setIsCancelling(false),
     });
   };
 
@@ -571,6 +590,14 @@ export default function Index({ transactions, currentTab, counts }) {
               </div>
             </div>
 
+            {/* Catatan Admin (Jika ada) */}
+            {detailModalTx.admin_notes && (
+              <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-950">
+                <span className="text-[10px] font-mono uppercase text-amber-700 block font-bold">Catatan Admin</span>
+                <p className="text-xs mt-0.5">{detailModalTx.admin_notes}</p>
+              </div>
+            )}
+
             {/* Action Shortcuts inside Detail Modal */}
             <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#d9d9d9]">
               <div className="flex items-center gap-2">
@@ -602,6 +629,17 @@ export default function Index({ transactions, currentTab, counts }) {
                   </Button>
                 )}
 
+                {detailModalTx.status === 'paid_to_admin' && (
+                  <Button
+                    type="button"
+                    variant="danger"
+                    onClick={() => openActionModal(detailModalTx, 'cancel')}
+                    className="py-1.5 px-4 text-xs font-bold"
+                  >
+                    Batalkan Pesanan
+                  </Button>
+                )}
+
                 {detailModalTx.status === 'delivered' && (
                   <Button
                     onClick={() => openActionModal(detailModalTx, 'disburse')}
@@ -629,10 +667,11 @@ export default function Index({ transactions, currentTab, counts }) {
       {/* Action Dialog Modal */}
       <Dialog
         isOpen={!!actionModalType}
-        onClose={() => setActionModalType(null)}
+        onClose={() => !isCancelling && setActionModalType(null)}
         title={
           actionModalType === 'verify' ? 'Verifikasi Pembayaran Rekber Warga' :
           actionModalType === 'disburse' ? 'Upload Struk Pencairan Dana ke Penjual' :
+          actionModalType === 'cancel' ? 'Batalkan Pesanan Siap Diantar' :
           'Upload Struk Refund Pengembalian Uang Pembeli'
         }
         className="max-w-lg"
@@ -727,6 +766,56 @@ export default function Index({ transactions, currentTab, counts }) {
                   <Button type="button" variant="outline" onClick={() => setActionModalType(null)} className="py-1.5 px-3">Batal</Button>
                   <Button type="submit" disabled={!proofFile} className="py-1.5 px-4 font-bold bg-rose-600 hover:bg-rose-700 text-white">
                     <Upload className="w-4 h-4 mr-1" /> Upload Struk Refund
+                  </Button>
+                </div>
+              </form>
+            )}
+
+            {/* Admin Cancel Order Form (Status: paid_to_admin) */}
+            {actionModalType === 'cancel' && (
+              <form onSubmit={handleConfirmCancel} className="flex flex-col gap-3">
+                <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl flex items-start gap-2.5 text-rose-950">
+                  <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                  <div className="flex flex-col gap-1 text-[11px] leading-relaxed">
+                    <p className="font-bold">Konfirmasi Pembatalan Pesanan</p>
+                    <p className="text-rose-900">
+                      Pembayaran warga sebesar <span className="font-bold font-mono">Rp {Number(selectedTx.total_revenue).toLocaleString('id-ID')}</span> sudah masuk ke Kas Rekber. Membatalkan pesanan ini akan mengembalikan stok produk (+{selectedTx.quantity} {selectedTx.product?.unit}) dan memindahkan transaksi ke antrean <strong>Perlu Refund Admin Desa</strong>.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  <label htmlFor="admin-cancel-notes" className="font-semibold text-[#313131]">
+                    Alasan Pembatalan (Opsional)
+                  </label>
+                  <textarea
+                    id="admin-cancel-notes"
+                    rows={3}
+                    value={adminNotes}
+                    onChange={(e) => setAdminNotes(e.target.value)}
+                    placeholder="Contoh: Penjual tidak mengirimkan pesanan dalam waktu yang wajar."
+                    maxLength={500}
+                    className="w-full rounded-xl border border-[#d9d9d9] px-3 py-2 text-xs text-[#313131] focus:outline-none focus:ring-2 focus:ring-primary"
+                  />
+                </div>
+
+                <div className="flex justify-end gap-2 pt-2 border-t border-[#d9d9d9]">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setActionModalType(null)}
+                    disabled={isCancelling}
+                    className="py-1.5 px-3"
+                  >
+                    Tutup
+                  </Button>
+                  <Button
+                    type="submit"
+                    variant="danger"
+                    disabled={isCancelling}
+                    className="py-1.5 px-4 font-bold"
+                  >
+                    {isCancelling ? 'Membatalkan...' : 'Ya, Batalkan & Proses Refund'}
                   </Button>
                 </div>
               </form>

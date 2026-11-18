@@ -165,5 +165,6 @@ Route::middleware('auth')->group(function () {
         Route::post('/admin/orders/{transaction:uuid}/verify-payment', [ProductTransactionController::class, 'verifyAdminPayment'])->name('admin.orders.verify-payment');
         Route::post('/admin/orders/{transaction:uuid}/disburse', [ProductTransactionController::class, 'disburseToSeller'])->name('admin.orders.disburse');
         Route::post('/admin/orders/{transaction:uuid}/refund', [ProductTransactionController::class, 'refundToBuyer'])->name('admin.orders.refund');
+        Route::post('/admin/orders/{transaction:uuid}/cancel', [ProductTransactionController::class, 'adminCancel'])->name('admin.orders.cancel');
     });
 });
