@@ -10,6 +10,7 @@ use App\Models\Product;
 use App\Models\Shop;
 use App\Models\User;
 use App\Services\FileStorageService;
+use App\Services\ProductTransactionService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -41,11 +42,15 @@ class ShopController extends Controller
         ]);
     }
 
-    public function ordersIndex(Request $request): Response|RedirectResponse
+    public function ordersIndex(Request $request, ProductTransactionService $service): Response|RedirectResponse
     {
         /** @var User $user */
         $user = Auth::user();
         $shop = $user->getOrCreateShop();
+
+        if ($shop) {
+            $service->sweepExpiredTransactions(shopId: $shop->id);
+        }
 
         $transactions = \App\Models\ProductTransaction::query()
             ->with(['product.shop', 'user'])

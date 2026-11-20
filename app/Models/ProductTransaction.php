@@ -7,6 +7,7 @@ use App\Traits\HasUuid;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 class ProductTransaction extends Model
 {
@@ -23,6 +24,7 @@ class ProductTransaction extends Model
         'refund_proof',
         'delivery_proof',
         'disbursement_proof',
+        'expires_at',
         'seller_confirmed_at',
         'paid_to_admin_at',
         'refund_requested_at',
@@ -72,12 +74,56 @@ class ProductTransaction extends Model
         ];
     }
 
+    /**
+     * Statuses that carry an automatic expiration / SLA deadline.
+     *
+     * @return array<TransactionStatusEnum>
+     */
+    public static function timedStatuses(): array
+    {
+        return [
+            TransactionStatusEnum::PENDING_SELLER_CONFIRMATION,
+            TransactionStatusEnum::PENDING_PAYMENT,
+            TransactionStatusEnum::SELLER_CONFIRMED,
+            TransactionStatusEnum::PAID_TO_ADMIN,
+        ];
+    }
+
+    /**
+     * Resolve the effective expiration timestamp, falling back to phase timestamps for legacy rows.
+     */
+    public function effectiveExpiresAt(): ?Carbon
+    {
+        $status = $this->status instanceof TransactionStatusEnum
+            ? $this->status
+            : TransactionStatusEnum::tryFrom((string) $this->status);
+
+        if (!$status || !in_array($status, self::timedStatuses(), true)) {
+            return null;
+        }
+
+        if ($this->expires_at !== null) {
+            return $this->expires_at;
+        }
+
+        return match ($status) {
+            TransactionStatusEnum::PENDING_SELLER_CONFIRMATION,
+            TransactionStatusEnum::PENDING_PAYMENT => $this->created_at?->copy()->addMinutes(10),
+            TransactionStatusEnum::SELLER_CONFIRMED => ($this->seller_confirmed_at ?? $this->updated_at ?? $this->created_at)?->copy()->addMinutes(10),
+            TransactionStatusEnum::PAID_TO_ADMIN => ($this->paid_to_admin_at ?? $this->updated_at ?? $this->created_at)?->copy()->addHours(2),
+            default => null,
+        };
+    }
+
     public function isExpired(): bool
     {
-        if (!$this->expires_at) {
+        $deadline = $this->effectiveExpiresAt();
+
+        if ($deadline === null) {
             return false;
         }
-        return $this->expires_at->isPast();
+
+        return $deadline->lessThanOrEqualTo(now());
     }
 
     public function isExpired10MinSellerConfirmation(): bool

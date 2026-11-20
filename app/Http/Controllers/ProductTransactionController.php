@@ -17,10 +17,12 @@ use Inertia\Response;
 
 class ProductTransactionController extends Controller
 {
-    public function index(Request $request): Response
+    public function index(Request $request, ProductTransactionService $service): Response
     {
         /** @var User $user */
         $user = Auth::user();
+
+        $service->sweepExpiredTransactions(userId: $user->isAdmin() ? null : $user->id);
 
         $transactions = ProductTransaction::query()
             ->with(['product.shop', 'user'])
@@ -36,7 +38,7 @@ class ProductTransactionController extends Controller
         ]);
     }
 
-    public function checkout(Product $product): Response|RedirectResponse
+    public function checkout(Product $product, ProductTransactionService $service): Response|RedirectResponse
     {
         /** @var User $user */
         $user = Auth::user();
@@ -45,6 +47,8 @@ class ProductTransactionController extends Controller
             return redirect()->route('warga.marketplace.index')->with('error', 'Kader PKK tidak dapat melakukan pembelian belanja menggunakan akun Kader. Silakan buat/masuk dengan akun Warga terpisah.');
         }
 
+        $service->sweepExpiredTransactions(productId: $product->id);
+        $product->refresh();
         $product->load('shop');
 
         return Inertia::render('Marketplace/Checkout', [
@@ -107,8 +111,22 @@ class ProductTransactionController extends Controller
             'proof_file' => ['required', 'image', 'mimes:jpeg,jpg,png,webp', 'max:2048'],
         ]);
 
+        $transaction = $service->check10MinTimeouts($transaction);
+        if ($transaction->status === TransactionStatusEnum::CANCELLED_TIMEOUT) {
+            return back()->with('error', 'Batas waktu pembayaran 10 menit telah habis. Pesanan dibatalkan otomatis.');
+        }
+        if (!in_array($transaction->status, [TransactionStatusEnum::SELLER_CONFIRMED, TransactionStatusEnum::PENDING_PAYMENT], true)) {
+            return back()->with('error', 'Status pesanan tidak berlaku untuk unggah bukti pembayaran.');
+        }
+
         $path = $storage->upload($request->file('proof_file'), 'event_proofs');
-        $service->submitWargaPayment($transaction, $path);
+
+        try {
+            $service->submitWargaPayment($transaction, $path);
+        } catch (\InvalidArgumentException $e) {
+            $storage->delete($path);
+            return back()->with('error', $e->getMessage());
+        }
 
         return back()->with('success', 'Bukti pembayaran ke Rekber Admin Desa berhasil diunggah. Menunggu verifikasi Admin.');
     }
@@ -131,8 +149,22 @@ class ProductTransactionController extends Controller
             'delivery_proof' => ['required', 'image', 'mimes:jpeg,jpg,png,webp', 'max:2048'],
         ]);
 
+        $transaction = $service->check10MinTimeouts($transaction);
+        if ($transaction->status === TransactionStatusEnum::REFUND_PENDING) {
+            return back()->with('error', 'Batas waktu pengantaran (SLA 2 jam) telah habis. Pesanan dialihkan ke antrean refund.');
+        }
+        if (!in_array($transaction->status, [TransactionStatusEnum::PAID_TO_ADMIN, TransactionStatusEnum::DELIVERY_IN_PROGRESS], true)) {
+            return back()->with('error', 'Status pesanan tidak berlaku untuk konfirmasi serah terima.');
+        }
+
         $proofPath = $storage->upload($request->file('delivery_proof'), 'delivery_proofs');
-        $service->confirmSellerDelivery($transaction, $proofPath);
+
+        try {
+            $service->confirmSellerDelivery($transaction, $proofPath);
+        } catch (\InvalidArgumentException $e) {
+            $storage->delete($proofPath);
+            return back()->with('error', $e->getMessage());
+        }
 
         return back()->with('success', 'Foto bukti serah terima (Wajah Penerima & Produk UP2K) berhasil diunggah. Pesanan otomatis ditandai Diterima (DELIVERED)!');
     }

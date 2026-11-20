@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useForm, Link, router, usePage } from '@inertiajs/react';
 import { AppLayout } from '../../Layouts/AppLayout';
 import { Badge } from '../../Components/UI/Badge';
@@ -24,37 +24,61 @@ export default function Show({ transaction }) {
 
   // Countdown Timer State
   const [timeLeft, setTimeLeft] = useState('');
+  const reloadedKeyRef = useRef(null);
 
   useEffect(() => {
-    if (!transaction.expires_at || ['completed', 'delivered', 'cancelled', 'cancelled_timeout', 'refund_pending'].includes(transaction.status)) {
+    const timedStatuses = ['pending_seller_confirmation', 'pending_payment', 'seller_confirmed', 'paid_to_admin'];
+    if (!transaction.expires_at || !timedStatuses.includes(transaction.status)) {
       setTimeLeft('');
       return;
     }
 
     const targetTime = new Date(transaction.expires_at);
+    const currentKey = `${transaction.uuid}:${transaction.status}:${transaction.expires_at}`;
+    let reloadTimerId = null;
+    let intervalId = null;
 
-    const interval = setInterval(() => {
+    const updateCountdown = () => {
       const now = new Date().getTime();
       const difference = targetTime.getTime() - now;
 
       if (difference <= 0) {
         setTimeLeft('00:00 (Waktu Habis / Expired)');
-        clearInterval(interval);
-      } else {
-        const hours = Math.floor(difference / (1000 * 60 * 60));
-        const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((difference % (1000 * 60)) / 1000);
-        
-        if (hours > 0) {
-          setTimeLeft(`${hours}j ${minutes}m ${seconds}s`);
-        } else {
-          setTimeLeft(`${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`);
+        if (intervalId) {
+          clearInterval(intervalId);
+          intervalId = null;
         }
+        if (reloadedKeyRef.current !== currentKey) {
+          reloadedKeyRef.current = currentKey;
+          reloadTimerId = setTimeout(() => {
+            router.reload({ only: ['transaction'], preserveScroll: true });
+          }, 1500);
+        }
+        return true;
       }
-    }, 1000);
 
-    return () => clearInterval(interval);
-  }, [transaction.expires_at, transaction.status]);
+      const hours = Math.floor(difference / (1000 * 60 * 60));
+      const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+      if (hours > 0) {
+        setTimeLeft(`${hours}j ${minutes}m ${seconds}s`);
+      } else {
+        setTimeLeft(`${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`);
+      }
+      return false;
+    };
+
+    const expiredImmediately = updateCountdown();
+    if (!expiredImmediately) {
+      intervalId = setInterval(updateCountdown, 1000);
+    }
+
+    return () => {
+      if (intervalId) clearInterval(intervalId);
+      if (reloadTimerId) clearTimeout(reloadTimerId);
+    };
+  }, [transaction.uuid, transaction.expires_at, transaction.status]);
 
   // Handler functions
   const handleSellerConfirmStock = () => {
@@ -377,7 +401,11 @@ export default function Show({ transaction }) {
               <AlertTriangle className="w-6 h-6 text-rose-600 shrink-0" />
               <div>
                 <h4 className="font-extrabold text-xs">TRANSAKSI DIBATALKAN OTOMATIS (TIMEOUT)</h4>
-                <p className="text-xs text-rose-800 mt-0.5">Penjual tidak mengonfirmasi stok pesanan dalam batas waktu 10 menit. Stok produk telah dikembalikan ke katalog toko.</p>
+                <p className="text-xs text-rose-800 mt-0.5">
+                  {transaction.seller_confirmed_at
+                    ? 'Pembeli tidak mengunggah bukti pembayaran dalam batas waktu 10 menit. Stok produk telah dikembalikan ke katalog toko.'
+                    : 'Penjual tidak mengonfirmasi stok pesanan dalam batas waktu 10 menit. Stok produk telah dikembalikan ke katalog toko.'}
+                </p>
               </div>
             </div>
           )}

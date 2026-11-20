@@ -21,21 +21,25 @@ class ProductTransactionService
      */
     public function createTransaction(User $user, Product $product, int $quantity): ProductTransaction
     {
+        $this->sweepExpiredTransactions(productId: $product->id);
+
         return DB::transaction(function () use ($user, $product, $quantity) {
-            if ($product->stock < $quantity) {
+            $lockedProduct = Product::lockForUpdate()->findOrFail($product->id);
+
+            if ($lockedProduct->stock < $quantity) {
                 throw new \InvalidArgumentException('Stok produk tidak mencukupi untuk jumlah pesanan ini.');
             }
 
             // Decrement stock
-            $product->decrement('stock', $quantity);
+            $lockedProduct->decrement('stock', $quantity);
 
-            $totalRevenue = $product->price * $quantity;
+            $totalRevenue = $lockedProduct->price * $quantity;
 
             return ProductTransaction::create([
                 'user_id' => $user->id,
-                'product_id' => $product->id,
+                'product_id' => $lockedProduct->id,
                 'quantity' => $quantity,
-                'unit_price' => $product->price,
+                'unit_price' => $lockedProduct->price,
                 'total_revenue' => $totalRevenue,
                 'status' => TransactionStatusEnum::PENDING_SELLER_CONFIRMATION,
                 'expires_at' => now()->addMinutes(10),
@@ -48,19 +52,29 @@ class ProductTransactionService
      */
     public function confirmSellerStock(ProductTransaction $transaction): ProductTransaction
     {
-        return DB::transaction(function () use ($transaction) {
-            if ($transaction->status !== TransactionStatusEnum::PENDING_SELLER_CONFIRMATION) {
+        $this->check10MinTimeouts($transaction);
+
+        DB::transaction(function () use ($transaction) {
+            $locked = ProductTransaction::lockForUpdate()->findOrFail($transaction->id);
+
+            if ($locked->status === TransactionStatusEnum::CANCELLED_TIMEOUT) {
+                throw new \InvalidArgumentException('Pesanan telah dibatalkan otomatis karena melewati batas waktu konfirmasi 10 menit.');
+            }
+
+            if ($locked->status !== TransactionStatusEnum::PENDING_SELLER_CONFIRMATION) {
                 throw new \InvalidArgumentException('Status pesanan tidak berlaku untuk konfirmasi stok penjual.');
             }
 
-            $transaction->update([
+            $locked->update([
                 'status' => TransactionStatusEnum::SELLER_CONFIRMED,
                 'seller_confirmed_at' => now(),
                 'expires_at' => now()->addMinutes(10),
             ]);
-
-            return $transaction;
         });
+
+        $transaction->refresh();
+
+        return $transaction;
     }
 
     /**
@@ -68,15 +82,29 @@ class ProductTransactionService
      */
     public function submitWargaPayment(ProductTransaction $transaction, string $proofFilePath): ProductTransaction
     {
-        return DB::transaction(function () use ($transaction, $proofFilePath) {
-            $transaction->update([
+        $this->check10MinTimeouts($transaction);
+
+        DB::transaction(function () use ($transaction, $proofFilePath) {
+            $locked = ProductTransaction::lockForUpdate()->findOrFail($transaction->id);
+
+            if ($locked->status === TransactionStatusEnum::CANCELLED_TIMEOUT) {
+                throw new \InvalidArgumentException('Batas waktu pembayaran 10 menit telah habis. Pesanan telah dibatalkan otomatis.');
+            }
+
+            if (!in_array($locked->status, [TransactionStatusEnum::SELLER_CONFIRMED, TransactionStatusEnum::PENDING_PAYMENT], true)) {
+                throw new \InvalidArgumentException('Status pesanan tidak berlaku untuk unggah bukti pembayaran.');
+            }
+
+            $locked->update([
                 'status' => TransactionStatusEnum::PAYMENT_SUBMITTED,
                 'proof_file' => $proofFilePath,
                 'expires_at' => null,
             ]);
-
-            return $transaction;
         });
+
+        $transaction->refresh();
+
+        return $transaction;
     }
 
     /**
@@ -101,18 +129,32 @@ class ProductTransactionService
      */
     public function confirmSellerDelivery(ProductTransaction $transaction, string $deliveryProofPath): ProductTransaction
     {
-        return DB::transaction(function () use ($transaction, $deliveryProofPath) {
+        $this->check10MinTimeouts($transaction);
+
+        DB::transaction(function () use ($transaction, $deliveryProofPath) {
+            $locked = ProductTransaction::lockForUpdate()->findOrFail($transaction->id);
+
+            if ($locked->status === TransactionStatusEnum::REFUND_PENDING) {
+                throw new \InvalidArgumentException('Batas waktu pengantaran (SLA 2 jam) telah habis. Pesanan masuk antrean refund.');
+            }
+
+            if (!in_array($locked->status, [TransactionStatusEnum::PAID_TO_ADMIN, TransactionStatusEnum::DELIVERY_IN_PROGRESS], true)) {
+                throw new \InvalidArgumentException('Status pesanan tidak berlaku untuk konfirmasi serah terima.');
+            }
+
             $now = now();
-            $transaction->update([
+            $locked->update([
                 'status' => TransactionStatusEnum::DELIVERED,
                 'delivery_proof' => $deliveryProofPath,
                 'delivery_started_at' => $now,
                 'delivered_at' => $now,
                 'expires_at' => null,
             ]);
-
-            return $transaction;
         });
+
+        $transaction->refresh();
+
+        return $transaction;
     }
 
     /**
@@ -141,9 +183,16 @@ class ProductTransactionService
     public function refundToWarga(ProductTransaction $transaction, string $refundProofPath, ?string $notes = null): ProductTransaction
     {
         return DB::transaction(function () use ($transaction, $refundProofPath, $notes) {
+            $stockAlreadyRestored = in_array($transaction->status, [
+                TransactionStatusEnum::CANCELLED,
+                TransactionStatusEnum::CANCELLED_TIMEOUT,
+                TransactionStatusEnum::REFUND_PENDING,
+                TransactionStatusEnum::REFUNDED_TO_BUYER,
+            ], true);
+
             // Restore product stock if not already restored
-            if (!in_array($transaction->status, [TransactionStatusEnum::CANCELLED, TransactionStatusEnum::CANCELLED_TIMEOUT])) {
-                $transaction->product->increment('stock', $transaction->quantity);
+            if (!$stockAlreadyRestored) {
+                $transaction->product?->increment('stock', $transaction->quantity);
             }
 
             $transaction->update([
@@ -163,16 +212,29 @@ class ProductTransactionService
      */
     public function cancelOrder(ProductTransaction $transaction, TransactionStatusEnum $cancelStatus = TransactionStatusEnum::CANCELLED, ?string $adminNotes = null): ProductTransaction
     {
-        return DB::transaction(function () use ($transaction, $cancelStatus, $adminNotes) {
-            $isPaidToAdmin = in_array($transaction->status, [
+        DB::transaction(function () use ($transaction, $cancelStatus, $adminNotes) {
+            $locked = ProductTransaction::with('product')->lockForUpdate()->findOrFail($transaction->id);
+
+            $terminalOrAlreadyRestored = [
+                TransactionStatusEnum::COMPLETED,
+                TransactionStatusEnum::DISBURSED_TO_SELLER,
+                TransactionStatusEnum::REFUND_PENDING,
+                TransactionStatusEnum::REFUNDED_TO_BUYER,
+                TransactionStatusEnum::CANCELLED,
+                TransactionStatusEnum::CANCELLED_TIMEOUT,
+            ];
+
+            if (in_array($locked->status, $terminalOrAlreadyRestored, true)) {
+                return;
+            }
+
+            $isPaidToAdmin = in_array($locked->status, [
                 TransactionStatusEnum::PAID_TO_ADMIN,
                 TransactionStatusEnum::DELIVERY_IN_PROGRESS,
-            ]);
+            ], true);
 
-            // Restore stock if not completed
-            if (!in_array($transaction->status, [TransactionStatusEnum::COMPLETED, TransactionStatusEnum::REFUNDED_TO_BUYER, TransactionStatusEnum::CANCELLED, TransactionStatusEnum::CANCELLED_TIMEOUT])) {
-                $transaction->product?->increment('stock', $transaction->quantity);
-            }
+            // Restore stock once
+            $locked->product?->increment('stock', $locked->quantity);
 
             $extraAttributes = [];
             if ($adminNotes !== null && trim($adminNotes) !== '') {
@@ -181,24 +243,26 @@ class ProductTransactionService
 
             // If money is with admin, transition to REFUND_PENDING
             if ($isPaidToAdmin) {
-                $transaction->update(array_merge([
+                $locked->update(array_merge([
                     'status' => TransactionStatusEnum::REFUND_PENDING,
                     'refund_requested_at' => now(),
                     'expires_at' => null,
                 ], $extraAttributes));
             } else {
-                $transaction->update(array_merge([
+                $locked->update(array_merge([
                     'status' => $cancelStatus,
                     'expires_at' => null,
                 ], $extraAttributes));
             }
-
-            return $transaction;
         });
+
+        $transaction->refresh();
+
+        return $transaction;
     }
 
     /**
-     * Auto Pengecekan Expiration menggunakan kolom database `expires_at`
+     * Auto Pengecekan Expiration menggunakan kolom database `expires_at` (atau fallback timestamp fase aktif)
      */
     public function check10MinTimeouts(ProductTransaction $transaction): ProductTransaction
     {
@@ -209,7 +273,91 @@ class ProductTransactionService
             return $this->cancelOrder($transaction, TransactionStatusEnum::CANCELLED_TIMEOUT);
         }
 
+        if ($transaction->expires_at === null && ($deadline = $transaction->effectiveExpiresAt()) !== null) {
+            $transaction->update(['expires_at' => $deadline]);
+            $transaction->refresh();
+        }
+
         return $transaction;
+    }
+
+    /**
+     * Sweep & proses seluruh transaksi aktif yang telah melewati batas waktu kadaluarsa.
+     */
+    public function sweepExpiredTransactions(?int $userId = null, ?int $shopId = null, ?int $productId = null): int
+    {
+        $now = now();
+        $tenMinutesAgo = $now->copy()->subMinutes(10);
+        $twoHoursAgo = $now->copy()->subHours(2);
+        $timedStatusValues = array_map(
+            static fn (TransactionStatusEnum $status): string => $status->value,
+            ProductTransaction::timedStatuses()
+        );
+
+        $candidates = ProductTransaction::query()
+            ->with('product')
+            ->whereIn('status', $timedStatusValues)
+            ->when($userId !== null, fn ($q) => $q->where('user_id', $userId))
+            ->when($productId !== null, fn ($q) => $q->where('product_id', $productId))
+            ->when($shopId !== null, fn ($q) => $q->whereHas('product', fn ($pq) => $pq->where('shop_id', $shopId)))
+            ->where(function ($query) use ($now, $tenMinutesAgo, $twoHoursAgo) {
+                $query->where('expires_at', '<=', $now)
+                    ->orWhere(function ($legacyQuery) use ($tenMinutesAgo, $twoHoursAgo) {
+                        $legacyQuery->whereNull('expires_at')
+                            ->where(function ($statusQuery) use ($tenMinutesAgo, $twoHoursAgo) {
+                                $statusQuery->where(function ($q) use ($tenMinutesAgo) {
+                                    $q->whereIn('status', [
+                                        TransactionStatusEnum::PENDING_SELLER_CONFIRMATION->value,
+                                        TransactionStatusEnum::PENDING_PAYMENT->value,
+                                    ])->where('created_at', '<=', $tenMinutesAgo);
+                                })->orWhere(function ($q) use ($tenMinutesAgo) {
+                                    $q->where('status', TransactionStatusEnum::SELLER_CONFIRMED->value)
+                                        ->where(function ($ts) use ($tenMinutesAgo) {
+                                            $ts->where('seller_confirmed_at', '<=', $tenMinutesAgo)
+                                                ->orWhere(function ($fallback) use ($tenMinutesAgo) {
+                                                    $fallback->whereNull('seller_confirmed_at')
+                                                        ->where(function ($inner) use ($tenMinutesAgo) {
+                                                            $inner->where('updated_at', '<=', $tenMinutesAgo)
+                                                                ->orWhere(function ($created) use ($tenMinutesAgo) {
+                                                                    $created->whereNull('updated_at')
+                                                                        ->where('created_at', '<=', $tenMinutesAgo);
+                                                                });
+                                                        });
+                                                });
+                                        });
+                                })->orWhere(function ($q) use ($twoHoursAgo) {
+                                    $q->where('status', TransactionStatusEnum::PAID_TO_ADMIN->value)
+                                        ->where(function ($ts) use ($twoHoursAgo) {
+                                            $ts->where('paid_to_admin_at', '<=', $twoHoursAgo)
+                                                ->orWhere(function ($fallback) use ($twoHoursAgo) {
+                                                    $fallback->whereNull('paid_to_admin_at')
+                                                        ->where(function ($inner) use ($twoHoursAgo) {
+                                                            $inner->where('updated_at', '<=', $twoHoursAgo)
+                                                                ->orWhere(function ($created) use ($twoHoursAgo) {
+                                                                    $created->whereNull('updated_at')
+                                                                        ->where('created_at', '<=', $twoHoursAgo);
+                                                                });
+                                                        });
+                                                });
+                                        });
+                                });
+                            });
+                    });
+            })
+            ->get();
+
+        $expiredCount = 0;
+
+        foreach ($candidates as $tx) {
+            $previousStatus = $tx->status;
+            $this->check10MinTimeouts($tx);
+
+            if ($tx->status !== $previousStatus) {
+                $expiredCount++;
+            }
+        }
+
+        return $expiredCount;
     }
 
     /**
@@ -223,8 +371,9 @@ class ProductTransactionService
                 $stockAlreadyRestored = in_array($transaction->status, [
                     TransactionStatusEnum::CANCELLED,
                     TransactionStatusEnum::CANCELLED_TIMEOUT,
+                    TransactionStatusEnum::REFUND_PENDING,
                     TransactionStatusEnum::REFUNDED_TO_BUYER,
-                ]);
+                ], true);
 
                 if (!$stockAlreadyRestored) {
                     $transaction->product->increment('stock', $transaction->quantity);

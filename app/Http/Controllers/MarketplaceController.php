@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\PkkActivity;
 use App\Models\Product;
+use App\Services\ProductTransactionService;
 use App\Services\RecommendationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -128,8 +129,10 @@ class MarketplaceController extends Controller
     }
 
 
-    public function show(Product $product): Response
+    public function show(Product $product, ProductTransactionService $transactionService): Response
     {
+        $transactionService->sweepExpiredTransactions(productId: $product->id);
+        $product->refresh();
         $product->load(['shop', 'category']);
 
         $similarProducts = $this->recommendationService->getSimilarProducts($product, 10);

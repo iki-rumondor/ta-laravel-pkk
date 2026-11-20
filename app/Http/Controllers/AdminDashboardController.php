@@ -9,6 +9,7 @@ use App\Models\PkkActivityAttendance;
 use App\Models\ProductTransaction;
 use App\Models\Shop;
 use App\Models\User;
+use App\Services\ProductTransactionService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -38,8 +39,10 @@ class AdminDashboardController extends Controller
         ]);
     }
 
-    public function transactionsIndex(Request $request): Response
+    public function transactionsIndex(Request $request, ProductTransactionService $service): Response
     {
+        $service->sweepExpiredTransactions();
+
         $tabFilter = $request->query('tab', 'all');
 
         $transactions = ProductTransaction::query()
