@@ -45,12 +45,10 @@ class Shop extends Model
 
     public function isOnline(): bool
     {
-        if (!$this->is_online) {
+        if (!$this->is_online || !$this->last_active_at) {
             return false;
         }
-        if (!$this->last_active_at) {
-            return true;
-        }
+
         return $this->last_active_at->gt(now()->subMinutes(15));
     }
 

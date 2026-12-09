@@ -72,7 +72,10 @@ class ShopController extends Controller
         $user = Auth::user();
         $shop = $user->getOrCreateShop();
 
-        $newStatus = !$shop->is_online;
+        $newStatus = $request->has('is_online')
+            ? $request->boolean('is_online')
+            : !$shop->isOnline();
+
         $shop->update([
             'is_online' => $newStatus,
             'last_active_at' => $newStatus ? now() : $shop->last_active_at,

@@ -28,7 +28,7 @@ export default function Dashboard({ shop, metrics }) {
   const isOnline = shop.is_currently_online ?? shop.is_online;
 
   const handleToggleOnline = () => {
-    router.post(route('kader.toggle-online'), {}, { preserveScroll: true });
+    router.post(route('kader.toggle-online'), { is_online: !isOnline }, { preserveScroll: true });
   };
 
   const handleImageChange = (e) => {

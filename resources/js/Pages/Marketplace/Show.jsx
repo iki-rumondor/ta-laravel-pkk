@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, router } from '@inertiajs/react';
 import { AppLayout } from '../../Layouts/AppLayout';
 import { Button } from '../../Components/UI/Button';
@@ -9,6 +9,26 @@ export default function Show({ product, similarProducts = [] }) {
   const [isOfflineModalOpen, setIsOfflineModalOpen] = useState(false);
 
   const isShopOnline = product.shop?.is_currently_online ?? product.shop?.is_online;
+
+  useEffect(() => {
+    const refreshShopStatus = () => {
+      if (document.visibilityState === 'visible') {
+        router.reload({
+          only: ['product'],
+          preserveScroll: true,
+          preserveState: true,
+        });
+      }
+    };
+
+    const intervalId = setInterval(refreshShopStatus, 60000);
+    document.addEventListener('visibilitychange', refreshShopStatus);
+
+    return () => {
+      clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', refreshShopStatus);
+    };
+  }, [product.uuid]);
 
   const handleBuyClick = () => {
     if (!isShopOnline) {

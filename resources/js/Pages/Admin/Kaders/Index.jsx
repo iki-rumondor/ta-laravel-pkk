@@ -166,7 +166,7 @@ export default function Index({ kaders }) {
                               <Store className="w-3.5 h-3.5 text-emerald-600 shrink-0" /> {kader.shop.name}
                             </span>
                             <span className="text-[10px] text-slate-400 font-mono">
-                              {kader.shop.is_online ? '🟢 ONLINE' : '⚪ OFFLINE'} &bull; TERVERIFIKASI
+                              {(kader.shop.is_currently_online ?? kader.shop.is_online) ? '🟢 ONLINE' : '⚪ OFFLINE'} &bull; TERVERIFIKASI
                             </span>
                           </div>
                         ) : (
