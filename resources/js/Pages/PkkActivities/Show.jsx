@@ -56,6 +56,10 @@ export default function Show({ activity }) {
                   <Clock className="w-4 h-4 text-amber-600" /> Menunggu Verifikasi Admin
                 </span>
               )
+            ) : activity.is_not_started ? (
+              <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 shrink-0">
+                <Clock className="w-4 h-4 text-amber-600" /> Kegiatan Belum Dimulai
+              </span>
             ) : activity.is_expired ? (
               <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 border border-slate-300 shrink-0">
                 <Clock className="w-4 h-4" /> Absensi Selesai (Expired)
@@ -155,6 +159,14 @@ export default function Show({ activity }) {
                   </div>
                 )}
               </div>
+            </div>
+          ) : activity.is_not_started ? (
+            <div className="p-5 bg-amber-50/70 border border-amber-200 rounded-2xl text-center">
+              <Clock className="w-8 h-8 text-amber-600 mx-auto mb-2" />
+              <h3 className="text-xs font-bold text-amber-800">Kegiatan Belum Dimulai</h3>
+              <p className="text-xs text-amber-700 mt-1">
+                Presensi untuk kegiatan ini baru dibuka mulai <strong>{formatDate(activity.start_time)}</strong> sampai <strong>{formatDate(activity.end_time)}</strong>.
+              </p>
             </div>
           ) : activity.is_expired ? (
             <div className="p-5 bg-slate-50 border border-slate-300 rounded-2xl text-center">

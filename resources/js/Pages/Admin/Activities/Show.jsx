@@ -95,6 +95,10 @@ export default function Show({ activity, kaderAttendanceList = [], totalKadersCo
               <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 border border-slate-300 shrink-0">
                 <Clock className="w-3.5 h-3.5" /> Absensi Selesai / Kadaluarsa
               </span>
+            ) : activity.is_not_started ? (
+              <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 shrink-0">
+                <Clock className="w-3.5 h-3.5" /> Kegiatan Belum Dimulai
+              </span>
             ) : (
               <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
                 <CheckCircle2 className="w-3.5 h-3.5" /> Absensi Masih Dibuka

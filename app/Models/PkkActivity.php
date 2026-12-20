@@ -27,6 +27,7 @@ class PkkActivity extends Model
     ];
 
     protected $appends = [
+        'is_not_started',
         'is_expired',
         'is_attendance_open',
     ];
@@ -40,14 +41,24 @@ class PkkActivity extends Model
         ];
     }
 
+    public function getIsNotStartedAttribute(): bool
+    {
+        return (bool) ($this->start_time && now()->lessThan($this->start_time));
+    }
+
     public function getIsExpiredAttribute(): bool
     {
-        return $this->end_time && now()->greaterThan($this->end_time);
+        return (bool) ($this->end_time && now()->greaterThan($this->end_time));
     }
 
     public function getIsAttendanceOpenAttribute(): bool
     {
-        return $this->end_time && now()->lessThanOrEqualTo($this->end_time);
+        return (bool) (
+            $this->start_time
+            && $this->end_time
+            && now()->greaterThanOrEqualTo($this->start_time)
+            && now()->lessThanOrEqualTo($this->end_time)
+        );
     }
 
     public function createdUser(): BelongsTo

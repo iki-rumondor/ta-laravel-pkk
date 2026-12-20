@@ -143,6 +143,10 @@ export default function Index({ activities, unattendedCount = 0, filters = {} })
                             Presensi Menunggu Verifikasi
                           </span>
                         )
+                      ) : act.is_not_started ? (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+                          Belum Dimulai
+                        </span>
                       ) : act.is_expired ? (
                         <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 border border-slate-300">
                           Absensi Ditutup (Expired)
@@ -160,7 +164,13 @@ export default function Index({ activities, unattendedCount = 0, filters = {} })
                     <div className="mt-3 space-y-1.5 text-[11px] text-slate-500">
                       <p className="flex items-center gap-1.5">
                         <Clock className="w-3.5 h-3.5 text-primary shrink-0" />
-                        <span><strong>Batas Absensi:</strong> {formatDate(act.end_time)}</span>
+                        <span>
+                          {act.is_not_started ? (
+                            <><strong>Mulai Kegiatan:</strong> {formatDate(act.start_time)}</>
+                          ) : (
+                            <><strong>Batas Absensi:</strong> {formatDate(act.end_time)}</>
+                          )}
+                        </span>
                       </p>
                       <p className="flex items-center gap-1.5">
                         <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" /> {act.location} ({act.dusun_rt_rw})
@@ -173,12 +183,12 @@ export default function Index({ activities, unattendedCount = 0, filters = {} })
                     <Link
                       href={route('kader.activities.show', act.uuid)}
                       className={`px-3 py-1.5 text-xs font-bold rounded-xl border flex items-center gap-1 transition-all ${
-                        !hasAttended && !act.is_expired
+                        !hasAttended && !act.is_not_started && !act.is_expired
                           ? 'bg-primary text-white border-primary shadow-xs hover:bg-blue-700'
                           : 'bg-primary-light text-primary border-blue-200 hover:bg-blue-100'
                       }`}
                     >
-                      <span>{!hasAttended && !act.is_expired ? 'Isi Presensi Saya' : 'Lihat Detail Presensi'}</span>
+                      <span>{!hasAttended && !act.is_not_started && !act.is_expired ? 'Isi Presensi Saya' : 'Lihat Detail Presensi'}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>

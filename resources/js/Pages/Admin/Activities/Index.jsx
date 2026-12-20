@@ -31,6 +31,7 @@ export default function Index({ activities, totalKadersCount, filters = {} }) {
 
   const statusOptions = [
     { label: 'Semua Status', value: 'semua' },
+    { label: 'Belum Dimulai', value: 'akan_datang' },
     { label: 'Sedang Berlangsung', value: 'berlangsung' },
     { label: 'Selesai / Kadaluarsa', value: 'selesai' },
   ];

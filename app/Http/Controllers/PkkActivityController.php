@@ -130,19 +130,8 @@ class PkkActivityController extends Controller
 
     public function attendForm(PkkActivity $pkkActivity): Response|RedirectResponse
     {
-        if ($pkkActivity->is_expired) {
-            return redirect()->route('kader.activities.show', $pkkActivity->uuid)
-                ->with('error', 'Batas waktu pengunggahan presensi untuk kegiatan ini telah berakhir.');
-        }
-
-        $userId = Auth::id();
-        $existing = PkkActivityAttendance::where('activity_id', $pkkActivity->id)
-            ->where('user_id', $userId)
-            ->first();
-
-        if ($existing) {
-            return redirect()->route('kader.activities.show', $pkkActivity->uuid)
-                ->with('info', 'Anda sudah melakukan presensi pada kegiatan ini.');
+        if ($redirect = $this->guardAttendanceWindow($pkkActivity, Auth::id(), 'Anda sudah melakukan presensi pada kegiatan ini.')) {
+            return $redirect;
         }
 
         return Inertia::render('PkkActivities/Attend', [
@@ -155,19 +144,10 @@ class PkkActivityController extends Controller
         PkkActivity $pkkActivity,
         FileStorageService $storageService
     ): RedirectResponse {
-        if ($pkkActivity->is_expired) {
-            return redirect()->route('kader.activities.show', $pkkActivity->uuid)
-                ->with('error', 'Batas waktu pengunggahan presensi untuk kegiatan ini telah berakhir.');
-        }
-
         $userId = Auth::id();
-        $existing = PkkActivityAttendance::where('activity_id', $pkkActivity->id)
-            ->where('user_id', $userId)
-            ->first();
 
-        if ($existing) {
-            return redirect()->route('kader.activities.show', $pkkActivity->uuid)
-                ->with('info', 'Anda sudah mengunggah presensi sebelumnya.');
+        if ($redirect = $this->guardAttendanceWindow($pkkActivity, $userId, 'Anda sudah mengunggah presensi sebelumnya.')) {
+            return $redirect;
         }
 
         $validated = $request->validated();
@@ -183,6 +163,33 @@ class PkkActivityController extends Controller
 
         return redirect()->route('kader.activities.show', $pkkActivity->uuid)
             ->with('success', 'Presensi berhasil dikirim untuk diverifikasi oleh Admin.');
+    }
+
+    /**
+     * Ensure attendance can only be submitted while the activity is active and not yet attended.
+     */
+    private function guardAttendanceWindow(PkkActivity $pkkActivity, int $userId, string $alreadyAttendedMessage): ?RedirectResponse
+    {
+        if ($pkkActivity->is_not_started) {
+            return redirect()->route('kader.activities.show', $pkkActivity->uuid)
+                ->with('error', 'Kegiatan belum dimulai. Presensi hanya dapat dilakukan setelah waktu mulai kegiatan.');
+        }
+
+        if ($pkkActivity->is_expired) {
+            return redirect()->route('kader.activities.show', $pkkActivity->uuid)
+                ->with('error', 'Batas waktu pengunggahan presensi untuk kegiatan ini telah berakhir.');
+        }
+
+        $alreadyAttended = PkkActivityAttendance::where('activity_id', $pkkActivity->id)
+            ->where('user_id', $userId)
+            ->exists();
+
+        if ($alreadyAttended) {
+            return redirect()->route('kader.activities.show', $pkkActivity->uuid)
+                ->with('info', $alreadyAttendedMessage);
+        }
+
+        return null;
     }
 
     public function approveAttendance(PkkActivityAttendance $attendance): RedirectResponse

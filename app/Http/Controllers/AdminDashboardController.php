@@ -238,8 +238,11 @@ class AdminDashboardController extends Controller
                 });
             });
 
-        if ($statusFilter === 'berlangsung') {
-            $activitiesQuery->where('end_time', '>=', now());
+        if ($statusFilter === 'akan_datang') {
+            $activitiesQuery->where('start_time', '>', now());
+        } elseif ($statusFilter === 'berlangsung') {
+            $activitiesQuery->where('start_time', '<=', now())
+                ->where('end_time', '>=', now());
         } elseif ($statusFilter === 'selesai') {
             $activitiesQuery->where('end_time', '<', now());
         }
