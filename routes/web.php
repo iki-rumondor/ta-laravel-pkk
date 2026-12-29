@@ -32,8 +32,10 @@ Route::get('/storage/{path}', function (string $path) {
 })->where('path', '.*')->name('storage.serve');
 // Custom Hosting Expired Notice Page (Static Notice)
 Route::get('/perpanjang-hosting', function () {
-    $dateStr = config('app.hosting_expiration_date', '2026-08-31');
-    $formattedDate = \Illuminate\Support\Carbon::parse($dateStr)->locale('id')->isoFormat('D MMMM YYYY');
+    $dateStr = config('app.hosting_expiration_date');
+    $formattedDate = filled($dateStr)
+        ? \Illuminate\Support\Carbon::parse($dateStr)->locale('id')->isoFormat('D MMMM YYYY')
+        : '-';
 
     return Inertia\Inertia::render('HostingExpired', [
         'expirationDate' => $formattedDate,

@@ -11,7 +11,8 @@ class CheckHostingExpiration
 {
     /**
      * Handle an incoming request.
-     * Redirects to the hosting extension page if the current date is past August 31, 2026.
+     * Hosting expiration is automatically disabled in local/testing environments
+     * or when HOSTING_EXPIRATION_DATE is left empty.
      */
     public function handle(Request $request, Closure $next): Response
     {
@@ -20,9 +21,14 @@ class CheckHostingExpiration
             return $next($request);
         }
 
-        $dateStr = config('app.hosting_expiration_date', '2026-08-31');
-        $expirationDate = Carbon::parse($dateStr)->endOfDay();
-        $isExpired = now()->greaterThan($expirationDate);
+        $isExpired = false;
+        $dateStr = config('app.hosting_expiration_date');
+
+        // Only enforce expiration outside local environment when a date is explicitly configured
+        if (!app()->environment('local') && filled($dateStr)) {
+            $expirationDate = Carbon::parse($dateStr)->endOfDay();
+            $isExpired = now()->greaterThan($expirationDate);
+        }
 
         // If user tries to access /perpanjang-hosting while hosting is NOT expired, redirect to home
         if ($request->is('perpanjang-hosting') || $request->routeIs('hosting.expired')) {
